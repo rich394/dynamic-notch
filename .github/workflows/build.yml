@@ -53,6 +53,18 @@ jobs:
           fix("src/EventRouter.swift",
               ".MPNowPlayingInfoCenterDidBecomeActive",
               "UIApplication.didBecomeActiveNotification")
+
+          fix("src/EventRouter.swift",
+              "        startBluetoothMonitoring()",
+              "        // Bluetooth desativado para teste")
+
+          fix("src/DynamicNotch.swift",
+              "        CoreServices.shared.startKeepAlive()",
+              "        // Keep-alive desativado para teste")
+
+          fix("src/DynamicNotch.swift",
+              "        CoreServices.shared.stopKeepAlive()",
+              "        // Sessao de audio preservada")
           PY
 
       - name: Compilar aplicativo
