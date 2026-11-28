@@ -1,777 +1,536 @@
 workflows:
   dynamic-notch:
-    name: Dynamic Notch V3 IPA
+    name: Dynamic Notch V4 IPA
     max_build_duration: 30
     environment:
       xcode: latest
     scripts:
-      - name: Preparar V3 independente
-        script: |
-          set -e
-          mkdir -p DynamicNotch.xcodeproj
-          cat > DynamicNotch.xcodeproj/project.pbxproj <<'PROJECT_V3'
-          // !$*UTF8*$!
-          {
-          	archiveVersion = 1;
-          	classes = {
-          	};
-          	objectVersion = 56;
-          	objects = {
-          
-          /* Begin PBXBuildFile section */
-          		A1000001 /* DynamicNotch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001; };
-          		A1000002 /* CoreServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002; };
-          		A1000003 /* DynamicNotchLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003; };
-          		A1000004 /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000004; };
-          		A1000005 /* DeviceIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000005; };
-          		A1000006 /* NotchStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000006; };
-          		A1000007 /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000007; };
-          		A1000008 /* EventRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000008; };
-          		A1000009 /* NotchWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000009; };
-          		A1000010 /* NotchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010; };
-          		A1000011 /* DynamicNotchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000011; };
-          		A1000012 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000012; };
-          		A1000013 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013; };
-          /* End PBXBuildFile section */
-          
-          /* Begin PBXFileReference section */
-          		A2000001 /* DynamicNotch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotch.swift; sourceTree = "<group>"; };
-          		A2000002 /* CoreServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreServices.swift; sourceTree = "<group>"; };
-          		A2000003 /* DynamicNotchLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotchLogger.swift; sourceTree = "<group>"; };
-          		A2000004 /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceManager.swift; sourceTree = "<group>"; };
-          		A2000005 /* DeviceIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIdentifier.swift; sourceTree = "<group>"; };
-          		A2000006 /* NotchStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StateMachine/NotchStateMachine.swift"; sourceTree = "<group>"; };
-          		A2000007 /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Geometry/NotchGeometry.swift"; sourceTree = "<group>"; };
-          		A2000008 /* EventRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EventRouter/EventRouter.swift"; sourceTree = "<group>"; };
-          		A2000009 /* NotchWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindow.swift; sourceTree = "<group>"; };
-          		A2000010 /* NotchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchViewController.swift; sourceTree = "<group>"; };
-          		A2000011 /* DynamicNotchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotchTests.swift; sourceTree = "<group>"; };
-          		A2000012 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-          		A2000013 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotchV3.swift; sourceTree = SOURCE_ROOT; };
-          		A3000001 /* DynamicNotch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DynamicNotch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-          		A3000002 /* DynamicNotchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DynamicNotchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-          /* End PBXFileReference section */
-          
-          /* Begin PBXFrameworksBuildPhase section */
-          		A4000001 /* Frameworks */ = {
-          			isa = PBXFrameworksBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          		A4000002 /* Frameworks */ = {
-          			isa = PBXFrameworksBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          /* End PBXFrameworksBuildPhase section */
-          
-          /* Begin PBXGroup section */
-          		A5000001 = {
-          			isa = PBXGroup;
-          			children = (
-          				A5000002 /* src */,
-          				A5000006 /* tests */,
-          				A5000007 /* Products */,
-          			);
-          			sourceTree = "<group>";
-          		};
-          		A5000002 /* src */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A5000008 /* App */,
-          				A2000001 /* DynamicNotch.swift */,
-          				A5000003 /* Core */,
-          				A5000004 /* Capability */,
-          				A5000005 /* UI */,
-          				A2000006 /* NotchStateMachine.swift */,
-          				A2000007 /* NotchGeometry.swift */,
-          				A2000008 /* EventRouter.swift */,
-          			);
-          			path = src;
-          			sourceTree = "<group>";
-          		};
-          		A5000003 /* Core */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A2000002 /* CoreServices.swift */,
-          				A2000003 /* DynamicNotchLogger.swift */,
-          				A2000004 /* PersistenceManager.swift */,
-          			);
-          			path = Core;
-          			sourceTree = "<group>";
-          		};
-          		A5000004 /* Capability */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A2000005 /* DeviceIdentifier.swift */,
-          			);
-          			path = Capability;
-          			sourceTree = "<group>";
-          		};
-          		A5000005 /* UI */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A2000009 /* NotchWindow.swift */,
-          				A2000010 /* NotchViewController.swift */,
-          			);
-          			path = UI;
-          			sourceTree = "<group>";
-          		};
-          		A5000008 /* App */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A2000012 /* main.swift */,
-          				A2000013 /* AppDelegate.swift */,
-          			);
-          			path = App;
-          			sourceTree = "<group>";
-          		};
-          		A5000006 /* tests */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A2000011 /* DynamicNotchTests.swift */,
-          			);
-          			path = tests;
-          			sourceTree = "<group>";
-          		};
-          		A5000007 /* Products */ = {
-          			isa = PBXGroup;
-          			children = (
-          				A3000001 /* DynamicNotch.app */,
-          				A3000002 /* DynamicNotchTests.xctest */,
-          			);
-          			name = Products;
-          			sourceTree = "<group>";
-          		};
-          /* End PBXGroup section */
-          
-          /* Begin PBXNativeTarget section */
-          		A6000001 /* DynamicNotch */ = {
-          			isa = PBXNativeTarget;
-          			buildConfigurationList = A8000003 /* Build configuration list for PBXNativeTarget "DynamicNotch" */;
-          			buildPhases = (
-          				A7000001 /* Sources */,
-          				A4000001 /* Frameworks */,
-          				A9000001 /* Resources */,
-          			);
-          			buildRules = (
-          			);
-          			dependencies = (
-          			);
-          			name = DynamicNotch;
-          			productName = DynamicNotch;
-          			productReference = A3000001 /* DynamicNotch.app */;
-          			productType = "com.apple.product-type.application";
-          		};
-          		A6000002 /* DynamicNotchTests */ = {
-          			isa = PBXNativeTarget;
-          			buildConfigurationList = A8000004 /* Build configuration list for PBXNativeTarget "DynamicNotchTests" */;
-          			buildPhases = (
-          				A7000002 /* Sources */,
-          				A4000002 /* Frameworks */,
-          				A9000002 /* Resources */,
-          			);
-          			buildRules = (
-          			);
-          			dependencies = (
-          				A6000003 /* PBXTargetDependency */,
-          			);
-          			name = DynamicNotchTests;
-          			productName = DynamicNotchTests;
-          			productReference = A3000002 /* DynamicNotchTests.xctest */;
-          			productType = "com.apple.product-type.bundle.unit-test";
-          		};
-          /* End PBXNativeTarget section */
-          
-          /* Begin PBXProject section */
-          		A6000004 /* Project object */ = {
-          			isa = PBXProject;
-          			attributes = {
-          				BuildIndependentTargetsInParallel = 1;
-          				LastSwiftUpdateCheck = 1500;
-          				LastUpgradeCheck = 1500;
-          				TargetAttributes = {
-          					A6000001 = {
-          						CreatedOnToolsVersion = 15.0;
-          					};
-          					A6000002 = {
-          						CreatedOnToolsVersion = 15.0;
-          						TestTargetID = A6000001;
-          					};
-          				};
-          			};
-          			buildConfigurationList = A8000001 /* Build configuration list for PBXProject "DynamicNotch" */;
-          			compatibilityVersion = "Xcode 14.0";
-          			developmentRegion = en;
-          			hasScannedForEncodings = 0;
-          			knownRegions = (
-          				en,
-          				Base,
-          			);
-          			mainGroup = A5000001;
-          			productRefGroup = A5000007 /* Products */;
-          			projectDirPath = "";
-          			projectRoot = "";
-          			targets = (
-          				A6000001 /* DynamicNotch */,
-          				A6000002 /* DynamicNotchTests */,
-          			);
-          		};
-          /* End PBXProject section */
-          
-          /* Begin PBXResourcesBuildPhase section */
-          		A9000001 /* Resources */ = {
-          			isa = PBXResourcesBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          		A9000002 /* Resources */ = {
-          			isa = PBXResourcesBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          /* End PBXResourcesBuildPhase section */
-          
-          /* Begin PBXSourcesBuildPhase section */
-          		A7000001 /* Sources */ = {
-          			isa = PBXSourcesBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          				A1000013 /* AppDelegate.swift in Sources */,
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          		A7000002 /* Sources */ = {
-          			isa = PBXSourcesBuildPhase;
-          			buildActionMask = 2147483647;
-          			files = (
-          				A1000011 /* DynamicNotchTests.swift in Sources */,
-          			);
-          			runOnlyForDeploymentPostprocessing = 0;
-          		};
-          /* End PBXSourcesBuildPhase section */
-          
-          /* Begin PBXTargetDependency section */
-          		A6000003 /* PBXTargetDependency */ = {
-          			isa = PBXTargetDependency;
-          			target = A6000001 /* DynamicNotch */;
-          			targetProxy = A6000005 /* PBXContainerItemProxy */;
-          		};
-          /* End PBXTargetDependency section */
-          
-          /* Begin PBXContainerItemProxy section */
-          		A6000005 /* PBXContainerItemProxy */ = {
-          			isa = PBXContainerItemProxy;
-          			containerPortal = A6000004 /* Project object */;
-          			proxyType = 1;
-          			remoteGlobalIDString = A6000001;
-          			remoteInfo = DynamicNotch;
-          		};
-          /* End PBXContainerItemProxy section */
-          
-          /* Begin XCBuildConfiguration section */
-          		A8000005 /* Debug */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				ALWAYS_SEARCH_USER_PATHS = NO;
-          				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-          				CLANG_ANALYZER_NONNULL = YES;
-          				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-          				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-          				CLANG_ENABLE_MODULES = YES;
-          				CLANG_ENABLE_OBJC_ARC = YES;
-          				CLANG_ENABLE_OBJC_WEAK = YES;
-          				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-          				CLANG_WARN_BOOL_CONVERSION = YES;
-          				CLANG_WARN_COMMA = YES;
-          				CLANG_WARN_CONSTANT_CONVERSION = YES;
-          				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-          				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-          				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-          				CLANG_WARN_EMPTY_BODY = YES;
-          				CLANG_WARN_ENUM_CONVERSION = YES;
-          				CLANG_WARN_INFINITE_RECURSION = YES;
-          				CLANG_WARN_INT_CONVERSION = YES;
-          				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-          				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-          				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-          				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-          				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-          				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-          				CLANG_WARN_STRICT_PROTOTYPES = YES;
-          				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-          				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-          				CLANG_WARN_UNREACHABLE_CODE = YES;
-          				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-          				COPY_PHASE_STRIP = NO;
-          				DEBUG_INFORMATION_FORMAT = dwarf;
-          				ENABLE_STRICT_OBJC_MSGSEND = YES;
-          				ENABLE_TESTABILITY = YES;
-          				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-          				GCC_C_LANGUAGE_STANDARD = gnu17;
-          				GCC_DYNAMIC_NO_PIC = NO;
-          				GCC_NO_COMMON_BLOCKS = YES;
-          				GCC_OPTIMIZATION_LEVEL = 0;
-          				GCC_PREPROCESSOR_DEFINITIONS = (
-          					"DEBUG=1",
-          					"$(inherited)",
-          				);
-          				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-          				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-          				GCC_WARN_UNDECLARED_SELECTOR = YES;
-          				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-          				GCC_WARN_UNUSED_FUNCTION = YES;
-          				GCC_WARN_UNUSED_VARIABLE = YES;
-          				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-          				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-          				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-          				MTL_FAST_MATH = YES;
-          				ONLY_ACTIVE_ARCH = YES;
-          				SDKROOT = iphoneos;
-          				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-          				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-          			};
-          			name = Debug;
-          		};
-          		A8000006 /* Release */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				ALWAYS_SEARCH_USER_PATHS = NO;
-          				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-          				CLANG_ANALYZER_NONNULL = YES;
-          				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-          				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-          				CLANG_ENABLE_MODULES = YES;
-          				CLANG_ENABLE_OBJC_ARC = YES;
-          				CLANG_ENABLE_OBJC_WEAK = YES;
-          				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-          				CLANG_WARN_BOOL_CONVERSION = YES;
-          				CLANG_WARN_COMMA = YES;
-          				CLANG_WARN_CONSTANT_CONVERSION = YES;
-          				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-          				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-          				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-          				CLANG_WARN_EMPTY_BODY = YES;
-          				CLANG_WARN_ENUM_CONVERSION = YES;
-          				CLANG_WARN_INFINITE_RECURSION = YES;
-          				CLANG_WARN_INT_CONVERSION = YES;
-          				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-          				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-          				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-          				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-          				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-          				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-          				CLANG_WARN_STRICT_PROTOTYPES = YES;
-          				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-          				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-          				CLANG_WARN_UNREACHABLE_CODE = YES;
-          				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-          				COPY_PHASE_STRIP = NO;
-          				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-          				ENABLE_NS_ASSERTIONS = NO;
-          				ENABLE_STRICT_OBJC_MSGSEND = YES;
-          				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-          				GCC_C_LANGUAGE_STANDARD = gnu17;
-          				GCC_NO_COMMON_BLOCKS = YES;
-          				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-          				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-          				GCC_WARN_UNDECLARED_SELECTOR = YES;
-          				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-          				GCC_WARN_UNUSED_FUNCTION = YES;
-          				GCC_WARN_UNUSED_VARIABLE = YES;
-          				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-          				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-          				MTL_ENABLE_DEBUG_INFO = NO;
-          				MTL_FAST_MATH = YES;
-          				SDKROOT = iphoneos;
-          				SWIFT_COMPILATION_MODE = wholemodule;
-          				VALIDATE_PRODUCT = YES;
-          			};
-          			name = Release;
-          		};
-          		A8000007 /* Debug */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-          				CODE_SIGN_STYLE = Automatic;
-          				CURRENT_PROJECT_VERSION = 1;
-          				GENERATE_INFOPLIST_FILE = YES;
-          				INFOPLIST_KEY_CFBundleDisplayName = "Dynamic Notch";
-          				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-          				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-          				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-          				LD_RUNPATH_SEARCH_PATHS = (
-          					"$(inherited)",
-          					"@executable_path/Frameworks",
-          				);
-          				MARKETING_VERSION = 1.0;
-          				PRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.app;
-          				PRODUCT_NAME = "$(TARGET_NAME)";
-          				SWIFT_EMIT_LOC_STRINGS = YES;
-          				SWIFT_VERSION = 5.0;
-          				TARGETED_DEVICE_FAMILY = "1,2";
-          			};
-          			name = Debug;
-          		};
-          		A8000008 /* Release */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-          				CODE_SIGN_STYLE = Automatic;
-          				CURRENT_PROJECT_VERSION = 1;
-          				GENERATE_INFOPLIST_FILE = YES;
-          				INFOPLIST_KEY_CFBundleDisplayName = "Dynamic Notch";
-          				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-          				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-          				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-          				LD_RUNPATH_SEARCH_PATHS = (
-          					"$(inherited)",
-          					"@executable_path/Frameworks",
-          				);
-          				MARKETING_VERSION = 1.0;
-          				PRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.app;
-          				PRODUCT_NAME = "$(TARGET_NAME)";
-          				SWIFT_EMIT_LOC_STRINGS = YES;
-          				SWIFT_VERSION = 5.0;
-          				TARGETED_DEVICE_FAMILY = "1,2";
-          			};
-          			name = Release;
-          		};
-          		A8000009 /* Debug */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				BUNDLE_LOADER = "$(TEST_HOST)";
-          				CODE_SIGN_STYLE = Automatic;
-          				CURRENT_PROJECT_VERSION = 1;
-          				GENERATE_INFOPLIST_FILE = YES;
-          				MARKETING_VERSION = 1.0;
-          				PRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.tests;
-          				PRODUCT_NAME = "$(TARGET_NAME)";
-          				SWIFT_EMIT_LOC_STRINGS = NO;
-          				SWIFT_VERSION = 5.0;
-          				TARGETED_DEVICE_FAMILY = "1,2";
-          				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DynamicNotch.app/DynamicNotch";
-          			};
-          			name = Debug;
-          		};
-          		A8000010 /* Release */ = {
-          			isa = XCBuildConfiguration;
-          			buildSettings = {
-          				BUNDLE_LOADER = "$(TEST_HOST)";
-          				CODE_SIGN_STYLE = Automatic;
-          				CURRENT_PROJECT_VERSION = 1;
-          				GENERATE_INFOPLIST_FILE = YES;
-          				MARKETING_VERSION = 1.0;
-          				PRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.tests;
-          				PRODUCT_NAME = "$(TARGET_NAME)";
-          				SWIFT_EMIT_LOC_STRINGS = NO;
-          				SWIFT_VERSION = 5.0;
-          				TARGETED_DEVICE_FAMILY = "1,2";
-          				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DynamicNotch.app/DynamicNotch";
-          			};
-          			name = Release;
-          		};
-          /* End XCBuildConfiguration section */
-          
-          /* Begin XCConfigurationList section */
-          		A8000001 /* Build configuration list for PBXProject "DynamicNotch" */ = {
-          			isa = XCConfigurationList;
-          			buildConfigurations = (
-          				A8000005 /* Debug */,
-          				A8000006 /* Release */,
-          			);
-          			defaultConfigurationIsVisible = 0;
-          			defaultConfigurationName = Release;
-          		};
-          		A8000003 /* Build configuration list for PBXNativeTarget "DynamicNotch" */ = {
-          			isa = XCConfigurationList;
-          			buildConfigurations = (
-          				A8000007 /* Debug */,
-          				A8000008 /* Release */,
-          			);
-          			defaultConfigurationIsVisible = 0;
-          			defaultConfigurationName = Release;
-          		};
-          		A8000004 /* Build configuration list for PBXNativeTarget "DynamicNotchTests" */ = {
-          			isa = XCConfigurationList;
-          			buildConfigurations = (
-          				A8000009 /* Debug */,
-          				A8000010 /* Release */,
-          			);
-          			defaultConfigurationIsVisible = 0;
-          			defaultConfigurationName = Release;
-          		};
-          /* End XCConfigurationList section */
-          	};
-          	rootObject = A6000004 /* Project object */;
-          }
-          PROJECT_V3
-          cat > DynamicNotchV3.swift <<'SWIFT_V3'
-          import SwiftUI
-          import Combine
-          import UIKit
-          import AVFoundation
-          import LocalAuthentication
-          import CallKit
-          import UniformTypeIdentifiers
-          import MediaPlayer
-          import UserNotifications
-          
-          struct IslandEvent: Equatable {
-              var title: String
-              var subtitle: String
-              var icon: String
-              var trailing: String
-              var tint: Color
-              var kind: Kind
-              var demo = false
-              enum Kind: String { case charging, timer, music, call, audio, face, torch, mute, record, route, transfer, hotspot, wallet, activity, focus, volume, sport }
-          }
-          
-          final class IslandModel: NSObject, ObservableObject, CXCallObserverDelegate {
-              @Published var current: IslandEvent?
-              @Published var expanded = false
-              @Published var now = Date()
-              @Published var timerEnd: Date?
-              @Published var pausedTimer: TimeInterval?
-              @Published var playing = false
-              @Published var track = ""
-              @Published var recording = false
-              @Published var torch = false
-              @Published var message = ""
-              @Published var timerMinutes = 15
-              private var player: AVAudioPlayer?
-              private var recorder: AVAudioRecorder?
-              private var recordingStart: Date?
-              private var callStart: Date?
-              private var activeCall = false
-              private var pulse: Timer?
-              private var expiry: DispatchWorkItem?
-              private let callObserver = CXCallObserver()
-              private var observers: [NSObjectProtocol] = []
-              private var lastBattery: UIDevice.BatteryState = .unknown
-              private var lastRoute = ""
-              private var audioSessionConfigured = false
-              private var musicDuration: TimeInterval { player?.duration ?? 0 }
-              var remaining: TimeInterval { max(0, pausedTimer ?? timerEnd?.timeIntervalSince(now) ?? 0) }
-              var musicTime: TimeInterval { player?.currentTime ?? 0 }
-              var musicProgress: Double { musicDuration > 0 ? min(1, max(0, musicTime / musicDuration)) : 0 }
-              var timerProgress: Double { min(1, max(0, remaining / Double(max(1, timerMinutes) * 60))) }
-              var battery: String { let level = UIDevice.current.batteryLevel; return level < 0 ? "—" : "\(Int(level * 100))%" }
-              func clock(_ seconds: TimeInterval) -> String { let s = max(0, Int(seconds.rounded(.up))); return String(format: "%02d:%02d", s / 60, s % 60) }
-              var recordingTime: String { clock(recordingStart.map { now.timeIntervalSince($0) } ?? 0) }
-              var callTime: String { clock(callStart.map { now.timeIntervalSince($0) } ?? 0) }
-              var activeLabel: String {
-                  guard let e = current else { return "" }
-                  if e.demo { return e.trailing }
-                  switch e.kind {
-                  case .timer: return clock(remaining)
-                  case .charging: return battery
-                  case .call: return callTime
-                  case .record: return recordingTime
-                  default: return e.trailing
-                  }
-              }
-              override init() {
-                  super.init()
-                  UIDevice.current.isBatteryMonitoringEnabled = true
-                  lastBattery = UIDevice.current.batteryState
-                  lastRoute = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portName).joined(separator: ", ")
-                  callObserver.setDelegate(self, queue: .main)
-                  let nc = NotificationCenter.default
-                  observers.append(nc.addObserver(forName: UIDevice.batteryStateDidChangeNotification, object: nil, queue: .main) { [weak self] _ in self?.batteryChanged() })
-                  observers.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] _ in self?.routeChanged() })
-                  observers.append(nc.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in self?.tick() })
-                  pulse = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tick() }
-                  if lastBattery == .charging || lastBattery == .full { charging() }
-              }
-              deinit { pulse?.invalidate(); expiry?.cancel(); observers.forEach { NotificationCenter.default.removeObserver($0) } }
-              func present(_ event: IslandEvent, seconds: Double? = nil, open: Bool = false) {
-                  expiry?.cancel()
-                  withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { current = event; expanded = open }
-                  if let seconds = seconds {
-                      let job = DispatchWorkItem { [weak self] in self?.restore() }
-                      expiry = job; DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: job)
-                  }
-              }
-              func restore() {
-                  expiry?.cancel()
-                  if activeCall { present(.init(title: "Chamada", subtitle: "Em andamento", icon: "phone.fill", trailing: "", tint: .green, kind: .call)) }
-                  else if recording { present(.init(title: "Gravando", subtitle: "Gravador do app", icon: "waveform", trailing: "", tint: .red, kind: .record)) }
-                  else if timerEnd != nil || pausedTimer != nil { showTimer() }
-                  else if playing { showMusic() }
-                  else if torch { present(.init(title: "Lanterna", subtitle: "Ligada", icon: "flashlight.on.fill", trailing: "", tint: .white, kind: .torch)) }
-                  else { withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { current = nil; expanded = false } }
-              }
-              func toggleExpansion() { guard current != nil else { return }; withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { expanded.toggle() }; UISelectionFeedbackGenerator().selectionChanged() }
-              func tick() {
-                  now = Date()
-                  if let end = timerEnd, end <= now { timerEnd = nil; pausedTimer = nil; present(.init(title: "Timer concluído", subtitle: "Tempo esgotado", icon: "timer", trailing: "00:00", tint: .orange, kind: .timer), seconds: 4, open: true) }
-                  if playing && player?.isPlaying != true { playing = false; if current?.kind == .music && current?.demo == false { restore() } }
-              }
-              private func charging() { present(.init(title: "Carregando", subtitle: "Bateria do iPhone", icon: "bolt.circle.fill", trailing: battery, tint: .green, kind: .charging), seconds: 3) }
-              private func batteryChanged() { let s = UIDevice.current.batteryState; defer { lastBattery = s }; if s != lastBattery { if s == .charging || s == .full { charging() } else if current?.kind == .charging && current?.demo == false { restore() } } }
-              func showTimer() { present(.init(title: "Timer", subtitle: pausedTimer == nil ? "Em andamento" : "Pausado", icon: "timer", trailing: "", tint: .orange, kind: .timer)) }
-              func startTimer() { pausedTimer = nil; timerEnd = Date().addingTimeInterval(Double(timerMinutes * 60)); now = Date(); showTimer(); scheduleAlert() }
-              func pauseTimer() { if let end = timerEnd { pausedTimer = max(0, end.timeIntervalSinceNow); timerEnd = nil; UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["island-timer"]) } else if let paused = pausedTimer { timerEnd = Date().addingTimeInterval(paused); pausedTimer = nil; scheduleAlert() }; showTimer() }
-              func stopTimer() { timerEnd = nil; pausedTimer = nil; UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["island-timer"]); restore() }
-              private func scheduleAlert() { guard let end = timerEnd else { return }; UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { allowed, _ in guard allowed else { return }; let content = UNMutableNotificationContent(); content.title = "Timer concluído"; content.sound = .default; let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, end.timeIntervalSinceNow), repeats: false); UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "island-timer", content: content, trigger: trigger)) } }
-              private func configureAudio(_ category: AVAudioSession.Category) throws { let session = AVAudioSession.sharedInstance(); try session.setCategory(category); try session.setActive(true); audioSessionConfigured = true }
-              func loadMusic(_ url: URL) { guard !recording else { message = "Encerre a gravação primeiro."; return }; let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }; do { let data = try Data(contentsOf: url); try configureAudio(.playback); player = try AVAudioPlayer(data: data); track = url.deletingPathExtension().lastPathComponent; player?.prepareToPlay(); playing = player?.play() == true; showMusic() } catch { message = "Não foi possível abrir o áudio: \(error.localizedDescription)" } }
-              func showMusic() { present(.init(title: track.isEmpty ? "Música" : track, subtitle: playing ? "Reproduzindo" : "Pausado", icon: "music.note", trailing: "", tint: .purple, kind: .music)) }
-              func toggleMusic() { guard let player = player else { return }; if playing { player.pause(); playing = false } else { playing = player.play() }; showMusic(); withAnimation(.spring()) { expanded = true } }
-              func seek(_ delta: Double) { guard let player = player else { return }; player.currentTime = min(player.duration, max(0, player.currentTime + delta)) }
-              func toggleTorch() { guard let device = AVCaptureDevice.default(for: .video), device.hasTorch else { message = "Lanterna indisponível."; return }; do { try device.lockForConfiguration(); defer { device.unlockForConfiguration() }; if device.torchMode == .on { device.torchMode = .off; torch = false; restore() } else { try device.setTorchModeOn(level: 0.75); torch = true; present(.init(title: "Lanterna", subtitle: "Ligada", icon: "flashlight.on.fill", trailing: "", tint: .white, kind: .torch)) } } catch { message = error.localizedDescription } }
-              func authenticate() { let ctx = LAContext(); var error: NSError?; guard ctx.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) else { message = error?.localizedDescription ?? "Biometria indisponível"; return }; ctx.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Testar autenticação do Dynamic Notch") { [weak self] success, _ in DispatchQueue.main.async { self?.present(.init(title: success ? "Face ID" : "Não autenticado", subtitle: success ? "Autenticação concluída" : "Tente novamente", icon: success ? "checkmark.circle.fill" : "faceid", trailing: "", tint: success ? .green : .white, kind: .face), seconds: 2, open: true) } } }
-              func toggleRecording() { if recording { recorder?.stop(); recorder = nil; recording = false; recordingStart = nil; if audioSessionConfigured { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }; restore(); return }; guard !playing else { message = "Pause a música antes de gravar."; return }; AVAudioApplication.requestRecordPermission { [weak self] allowed in DispatchQueue.main.async { guard let self = self else { return }; guard allowed else { self.message = "Permissão de microfone negada."; return }; do { try self.configureAudio(.record); let url = FileManager.default.temporaryDirectory.appendingPathComponent("notch-\(UUID().uuidString).m4a"); self.recorder = try AVAudioRecorder(url: url, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1]); guard self.recorder?.record() == true else { self.message = "Não foi possível gravar."; return }; self.recordingStart = Date(); self.recording = true; self.restore() } catch { self.message = error.localizedDescription } } } }
-              private func routeChanged() { let route = AVAudioSession.sharedInstance().currentRoute.outputs; let name = route.map(\.portName).joined(separator: ", "); guard name != lastRoute else { return }; lastRoute = name; if route.contains(where: { [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .headphones].contains($0.portType) }) { present(.init(title: name, subtitle: "Saída de áudio conectada", icon: "headphones", trailing: "", tint: .white, kind: .audio), seconds: 3, open: true) } }
-              func callObserver(_ callObserver: CXCallObserver, callChanged call: CXCall) { let active = callObserver.calls.contains { $0.hasConnected && !$0.hasEnded }; if active && !activeCall { callStart = Date() }; activeCall = active; if !active { callStart = nil }; if active || current?.kind == .call { restore() } }
-              func previewRing() { present(.init(title: "Toque", subtitle: "Modo silencioso desativado", icon: "bell.fill", trailing: "", tint: .white, kind: .mute, demo: true), seconds: nil) }
-              func preview(_ kind: IslandEvent.Kind) { let data: (String, String, String, String, Color); switch kind {
-                  case .charging: data = ("Carregando", "Bateria", "bolt.circle.fill", "85%", .green)
-                  case .mute: data = ("Silencioso", "Modo silencioso ativado", "bell.slash.fill", "", .red)
-                  case .timer: data = ("Timer", "Em andamento", "timer", "14:59", .orange)
-                  case .music: data = ("Música", "Reproduzindo", "music.note", "", .purple)
-                  case .call: data = ("Chamada", "Em andamento", "phone.fill", "00:15", .green)
-                  case .audio: data = ("AirPods", "Conectados", "airpodspro", "100%", .green)
-                  case .face: data = ("Face ID", "Autenticado", "faceid", "", .green)
-                  case .torch: data = ("Lanterna", "Ligada", "flashlight.on.fill", "", .white)
-                  case .record: data = ("Gravação", "Em andamento", "waveform", "00:24", .red)
-                  case .route: data = ("Vire à direita", "Em 200 metros", "arrow.turn.up.right", "200 m", .blue)
-                  case .transfer: data = ("AirDrop", "Enviando arquivo", "airdrop", "75%", .blue)
-                  case .hotspot: data = ("Acesso pessoal", "Conectado", "personalhotspot", "1", .green)
-                  case .wallet: data = ("Pagamento", "Concluído", "checkmark.circle.fill", "", .green)
-                  case .activity: data = ("Atividade ao vivo", "Pedido em andamento", "bag.fill", "12 min", .white)
-                  case .focus: data = ("Não Perturbe", "Foco ativado", "moon.fill", "", .purple)
-                  case .volume: data = ("Volume", "Saída de áudio", "speaker.wave.2.fill", "60%", .white)
-                  case .sport: data = ("Placar", "Partida em andamento", "sportscourt.fill", "2–1", .white)
-                  }; present(.init(title: data.0, subtitle: data.1, icon: data.2, trailing: data.3, tint: data.4, kind: kind, demo: true), seconds: nil) }
-          }
-          
-          struct TopNotch: Shape {
-              var radius: CGFloat
-              func path(in rect: CGRect) -> Path { let r = min(radius, rect.width / 2, rect.height); var p = Path(); p.move(to: .zero); p.addLine(to: CGPoint(x: rect.maxX, y: 0)); p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - r)); p.addQuadCurve(to: CGPoint(x: rect.maxX-r, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.maxY)); p.addLine(to: CGPoint(x: r, y: rect.maxY)); p.addQuadCurve(to: CGPoint(x: 0, y: rect.maxY-r), control: CGPoint(x: 0, y: rect.maxY)); p.closeSubpath(); return p }
-              var animatableData: CGFloat { get { radius } set { radius = newValue } }
-          }
-          struct Waveform: View {
-              let color: Color; let running: Bool; let date: Date
-              var body: some View { HStack(spacing: 2) { ForEach(0..<9) { i in Capsule().fill(color).frame(width: 2.5, height: running ? 4 + 17 * CGFloat(abs(sin(date.timeIntervalSinceReferenceDate * 7 + Double(i) * 0.85))) : 4) } }.frame(height: 24).animation(.easeInOut(duration: 0.22), value: date) }
-          }
-          struct NotchView: View {
-              @ObservedObject var m: IslandModel
-              let screenWidth: CGFloat
-              let top: CGFloat
-              let physicalWidth: CGFloat
-              private var batterySymbol: String {
-                  switch UIDevice.current.batteryLevel {
-                  case 0.75...1: return "battery.100percent"
-                  case 0.5..<0.75: return "battery.75percent"
-                  case 0.25..<0.5: return "battery.50percent"
-                  case 0..<0.25: return "battery.25percent"
-                  default: return "battery.0percent"
-                  }
-              }
-              var body: some View {
-                  let normal = min(screenWidth - 10, physicalWidth)
-                  let wide = min(screenWidth - 16, max(normal + 112, screenWidth * 0.87))
-                  let width = m.current == nil ? normal : wide
-                  let h = m.current == nil ? max(29, top - 15) : (m.expanded ? top + 128 : max(36, top - 7))
-                  ZStack(alignment: .top) {
-                      TopNotch(radius: m.expanded ? 30 : 18).fill(.black)
-                      if let e = m.current {
-                          HStack(spacing: 0) {
-                              Group {
-                                  if e.kind == .charging {
-                                      ZStack { Circle().stroke(e.tint.opacity(0.26), lineWidth: 2); Circle().trim(from: 0, to: 0.78).stroke(e.tint, style: StrokeStyle(lineWidth: 2, lineCap: .round)).rotationEffect(.degrees(-90)); Image(systemName: "bolt.fill").font(.system(size: 10, weight: .semibold)).foregroundStyle(e.tint) }.frame(width: 23, height: 23)
-                                  } else if e.kind == .call || e.kind == .record {
-                                      HStack(spacing: 3) { Image(systemName: e.icon).font(.system(size: 12)); Text(m.activeLabel).font(.system(size: 10, weight: .medium, design: .monospaced)).lineLimit(1).minimumScaleFactor(0.75) }.foregroundStyle(e.tint)
-                                  } else { Image(systemName: e.icon).font(.system(size: 18, weight: .medium)).foregroundStyle(e.tint) }
-                              }.frame(width: (wide-normal)/2)
-                              Spacer(minLength: normal)
-                              Group { if [.music, .call, .record].contains(e.kind) { Waveform(color: e.tint, running: true, date: m.now) } else if e.kind == .charging { HStack(spacing: 2) { Image(systemName: e.demo ? "battery.75percent" : batterySymbol); Text(m.activeLabel).font(.system(size: 10, weight: .semibold)) }.foregroundStyle(e.tint) } else { Text(m.activeLabel).font(.system(size: 13, weight: .semibold, design: .monospaced)).foregroundStyle(e.tint).minimumScaleFactor(0.65).lineLimit(1) } }.frame(width: (wide-normal)/2)
-                          }.frame(width: wide, height: max(29, top - 10)).contentShape(Rectangle()).gesture(LongPressGesture(minimumDuration: 0.3).exclusively(before: TapGesture()).onEnded { _ in m.toggleExpansion() }).padding(.top, 2)
-                          if m.expanded {
-                              VStack(spacing: 9) {
-                                  HStack(spacing: 12) { Image(systemName: e.icon).font(.system(size: 27)).foregroundStyle(e.tint).frame(width: 38); VStack(alignment: .leading, spacing: 3) { Text(e.title).font(.system(size: 16, weight: .semibold)).lineLimit(1); Text(e.subtitle).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1) }; Spacer(minLength: 3); if e.kind == .timer || e.kind == .call || e.kind == .record { Text(m.activeLabel).font(.system(size: 23, weight: .medium, design: .monospaced)).foregroundStyle(e.tint) } }
-                                  if e.kind == .timer { ProgressView(value: e.demo ? 0.8 : m.timerProgress).tint(.orange) }
-                                  if e.kind == .music { ProgressView(value: e.demo ? 0.42 : m.musicProgress).tint(.white); HStack(spacing: 32) { Button { if !e.demo { m.seek(-15) } } label: { Image(systemName: "gobackward.15") }; Button { if !e.demo { m.toggleMusic() } } label: { Image(systemName: m.playing || e.demo ? "pause.fill" : "play.fill") }; Button { if !e.demo { m.seek(15) } } label: { Image(systemName: "goforward.15") } }.font(.system(size: 22)) }
-                                  if e.kind == .timer && !e.demo { HStack { Button(m.pausedTimer == nil ? "Pausar" : "Retomar") { m.pauseTimer() }; Spacer(); Button("Cancelar") { m.stopTimer() } }.font(.system(size: 14, weight: .semibold)).foregroundStyle(.orange) }
-                                  if e.demo { Text("Prévia visual").font(.system(size: 10)).foregroundStyle(.gray) }
-                              }.foregroundStyle(.white).buttonStyle(.plain).padding(.horizontal, 19).padding(.top, top + 5).transition(.opacity.combined(with: .scale(scale: 0.92, anchor: .top)))
-                          }
-                      }
-                  }.frame(width: width, height: h, alignment: .top).clipped().accessibilityLabel(m.current?.title ?? "Notch").accessibilityHint("Toque para expandir ou recolher")
-              }
-          }
-          
-          struct ContentView: View {
-              @StateObject private var m = IslandModel()
-              @State private var picker = false
-              @AppStorage("notchWidthV3") private var notchWidth = 209.0
-              private let demos: [(String, IslandEvent.Kind)] = [("Carregamento", .charging), ("Silencioso", .mute), ("Timer", .timer), ("Música", .music), ("Chamada", .call), ("AirPods", .audio), ("Face ID", .face), ("Lanterna", .torch), ("Gravação", .record), ("Mapas", .route), ("AirDrop", .transfer), ("Acesso pessoal", .hotspot), ("Apple Pay", .wallet), ("Pedido", .activity), ("Foco", .focus), ("Volume", .volume), ("Esportes", .sport)]
-              var body: some View { GeometryReader { g in
-                  let top = max(44, g.safeAreaInsets.top)
-                  ZStack(alignment: .top) {
-                      Color(red: 0.055, green: 0.06, blue: 0.075).ignoresSafeArea()
-                      ScrollView { VStack(alignment: .leading, spacing: 20) {
-                          VStack(alignment: .leading, spacing: 5) { Text("Dynamic Notch").font(.system(size: 32, weight: .bold)); Text("Laboratório • iPhone 11").foregroundStyle(.secondary); Text("Toque ou segure o notch para expandir. As prévias não alteram o sistema.").font(.footnote).foregroundStyle(.secondary) }
-                          VStack(alignment: .leading, spacing: 12) { Text("Ajuste do notch").font(.headline); HStack { Text("Largura física"); Spacer(); Text("\(Int(notchWidth)) pt").monospacedDigit() }; Slider(value: $notchWidth, in: 180...235, step: 1); Button("Restaurar padrão") { notchWidth = 209 }; Text("Ajuste até o preto acompanhar a câmera do seu aparelho.").font(.caption).foregroundStyle(.secondary) }.padding(16).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 20))
-                          Text("Funções reais do app").font(.title3.bold())
-                          VStack(alignment: .leading, spacing: 12) { Stepper("Timer: \(m.timerMinutes) min", value: $m.timerMinutes, in: 1...120); HStack { Button("Iniciar timer") { m.startTimer() }; Spacer(); if m.timerEnd != nil || m.pausedTimer != nil { Button("Cancelar") { m.stopTimer() } } }; Divider(); Button { picker = true } label: { Label("Abrir arquivo de áudio", systemImage: "music.note") }; Button { m.toggleTorch() } label: { Label(m.torch ? "Desligar lanterna" : "Ligar lanterna", systemImage: "flashlight.on.fill") }; Button { m.authenticate() } label: { Label("Testar Face ID", systemImage: "faceid") }; Button { m.toggleRecording() } label: { Label(m.recording ? "Parar gravação" : "Gravar áudio", systemImage: "mic.fill") }; Text("Bateria, chamadas ativas e mudanças de saída de áudio são observadas enquanto o app está ativo.").font(.caption).foregroundStyle(.secondary) }.padding(16).background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 20))
-                          Text("Prévias de animação").font(.title3.bold()); if m.current?.demo == true { Text("Prévia ativa: \(m.current?.title ?? "")").font(.caption.bold()).foregroundStyle(.orange) }; Text("Demonstrações visuais, não eventos reais de outros apps.").font(.caption).foregroundStyle(.secondary)
-                          LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) { ForEach(demos.indices, id: \.self) { index in Button { m.preview(demos[index].1) } label: { Text(demos[index].0).font(.system(size: 14, weight: .medium)).frame(maxWidth: .infinity, minHeight: 46).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 13)) }.buttonStyle(.plain) } }; Button("Prévia: voltar ao toque") { m.previewRing() }; Button("Fechar prévia") { m.restore() }; Text("Sem jailbreak, sem MobileGestalt e sem alterações no iOS. O app não lê notificações de terceiros.").font(.footnote).foregroundStyle(.secondary)
-                      }.padding(20).padding(.top, 24).padding(.bottom, 30) }.safeAreaPadding(.top, 18)
-                      VStack(spacing: 0) { NotchView(m: m, screenWidth: g.size.width, top: top, physicalWidth: CGFloat(notchWidth)); Spacer(minLength: 0).allowsHitTesting(false) }.frame(maxWidth: .infinity).ignoresSafeArea(edges: .top)
-                  }
-              }.preferredColorScheme(.dark).onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in if m.torch { m.toggleTorch() }; if m.recording { m.toggleRecording() } }.fileImporter(isPresented: $picker, allowedContentTypes: [.audio]) { result in switch result { case .success(let url): m.loadMusic(url); case .failure(let error): m.message = error.localizedDescription } }.alert("Dynamic Notch", isPresented: Binding(get: { !m.message.isEmpty }, set: { if !$0 { m.message = "" } })) { Button("OK") { m.message = "" } } message: { Text(m.message) } }
-          }
-          
-          @main struct DynamicNotchV3App: App { var body: some Scene { WindowGroup { ContentView() } } }
-          SWIFT_V3
-          plutil -lint DynamicNotch.xcodeproj/project.pbxproj
-          xcrun swiftc -frontend -parse DynamicNotchV3.swift
-      - name: Compilar V3
-        script: |
-          set -eo pipefail
-          xcodebuild \
-            -project DynamicNotch.xcodeproj \
-            -target DynamicNotch \
-            -configuration Release \
-            -sdk iphoneos \
-            ARCHS=arm64 \
-            IPHONEOS_DEPLOYMENT_TARGET=17.0 \
-            CONFIGURATION_BUILD_DIR="$PWD/build-v3" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            MARKETING_VERSION=3.0 \
-            CURRENT_PROJECT_VERSION=3 \
-            INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V3" \
-            INFOPLIST_KEY_NSMicrophoneUsageDescription="Gravar audio somente quando solicitado no app." \
-            INFOPLIST_KEY_NSFaceIDUsageDescription="Testar autenticacao biometrica no app." \
-            INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone=UIInterfaceOrientationPortrait \
-            build 2>&1 | tee build-v3.log
-      - name: Gerar IPA
-        script: |
-          set -e
-          test -f build-v3/DynamicNotch.app/DynamicNotch
-          plutil -lint build-v3/DynamicNotch.app/Info.plist
-          rm -rf Payload
-          mkdir Payload
-          cp -R build-v3/DynamicNotch.app Payload/
-          zip -qr DynamicNotch-V3.ipa Payload
-          unzip -t DynamicNotch-V3.ipa
+    - name: Preparar V4 independente
+      script: "set -e\nmkdir -p DynamicNotch.xcodeproj\ncat > DynamicNotch.xcodeproj/project.pbxproj <<'PROJECT_V3'\n// !$*UTF8*$!\n\
+        {\n\tarchiveVersion = 1;\n\tclasses = {\n\t};\n\tobjectVersion = 56;\n\tobjects = {\n\n/* Begin PBXBuildFile section\
+        \ */\n\t\tA1000001 /* DynamicNotch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001; };\n\t\tA1000002\
+        \ /* CoreServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002; };\n\t\tA1000003 /* DynamicNotchLogger.swift\
+        \ in Sources */ = {isa = PBXBuildFile; fileRef = A2000003; };\n\t\tA1000004 /* PersistenceManager.swift in Sources\
+        \ */ = {isa = PBXBuildFile; fileRef = A2000004; };\n\t\tA1000005 /* DeviceIdentifier.swift in Sources */ = {isa =\
+        \ PBXBuildFile; fileRef = A2000005; };\n\t\tA1000006 /* NotchStateMachine.swift in Sources */ = {isa = PBXBuildFile;\
+        \ fileRef = A2000006; };\n\t\tA1000007 /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000007;\
+        \ };\n\t\tA1000008 /* EventRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000008; };\n\t\tA1000009\
+        \ /* NotchWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000009; };\n\t\tA1000010 /* NotchViewController.swift\
+        \ in Sources */ = {isa = PBXBuildFile; fileRef = A2000010; };\n\t\tA1000011 /* DynamicNotchTests.swift in Sources\
+        \ */ = {isa = PBXBuildFile; fileRef = A2000011; };\n\t\tA1000012 /* main.swift in Sources */ = {isa = PBXBuildFile;\
+        \ fileRef = A2000012; };\n\t\tA1000013 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013;\
+        \ };\n/* End PBXBuildFile section */\n\n/* Begin PBXFileReference section */\n\t\tA2000001 /* DynamicNotch.swift */\
+        \ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotch.swift; sourceTree = \"<group>\"\
+        ; };\n\t\tA2000002 /* CoreServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path\
+        \ = CoreServices.swift; sourceTree = \"<group>\"; };\n\t\tA2000003 /* DynamicNotchLogger.swift */ = {isa = PBXFileReference;\
+        \ lastKnownFileType = sourcecode.swift; path = DynamicNotchLogger.swift; sourceTree = \"<group>\"; };\n\t\tA2000004\
+        \ /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceManager.swift;\
+        \ sourceTree = \"<group>\"; };\n\t\tA2000005 /* DeviceIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType\
+        \ = sourcecode.swift; path = DeviceIdentifier.swift; sourceTree = \"<group>\"; };\n\t\tA2000006 /* NotchStateMachine.swift\
+        \ */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = \"StateMachine/NotchStateMachine.swift\"\
+        ; sourceTree = \"<group>\"; };\n\t\tA2000007 /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType\
+        \ = sourcecode.swift; path = \"Geometry/NotchGeometry.swift\"; sourceTree = \"<group>\"; };\n\t\tA2000008 /* EventRouter.swift\
+        \ */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = \"EventRouter/EventRouter.swift\"; sourceTree\
+        \ = \"<group>\"; };\n\t\tA2000009 /* NotchWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift;\
+        \ path = NotchWindow.swift; sourceTree = \"<group>\"; };\n\t\tA2000010 /* NotchViewController.swift */ = {isa = PBXFileReference;\
+        \ lastKnownFileType = sourcecode.swift; path = NotchViewController.swift; sourceTree = \"<group>\"; };\n\t\tA2000011\
+        \ /* DynamicNotchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicNotchTests.swift;\
+        \ sourceTree = \"<group>\"; };\n\t\tA2000012 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift;\
+        \ path = main.swift; sourceTree = \"<group>\"; };\n\t\tA2000013 /* AppDelegate.swift */ = {isa = PBXFileReference;\
+        \ lastKnownFileType = sourcecode.swift; path = DynamicNotchV3.swift; sourceTree = SOURCE_ROOT; };\n\t\tA3000001 /*\
+        \ DynamicNotch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path\
+        \ = DynamicNotch.app; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tA3000002 /* DynamicNotchTests.xctest */ = {isa = PBXFileReference;\
+        \ explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DynamicNotchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR;\
+        \ };\n/* End PBXFileReference section */\n\n/* Begin PBXFrameworksBuildPhase section */\n\t\tA4000001 /* Frameworks\
+        \ */ = {\n\t\t\tisa = PBXFrameworksBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\t);\n\t\
+        \t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n\t\tA4000002 /* Frameworks */ = {\n\t\t\tisa = PBXFrameworksBuildPhase;\n\
+        \t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t\
+        };\n/* End PBXFrameworksBuildPhase section */\n\n/* Begin PBXGroup section */\n\t\tA5000001 = {\n\t\t\tisa = PBXGroup;\n\
+        \t\t\tchildren = (\n\t\t\t\tA5000002 /* src */,\n\t\t\t\tA5000006 /* tests */,\n\t\t\t\tA5000007 /* Products */,\n\
+        \t\t\t);\n\t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000002 /* src */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren\
+        \ = (\n\t\t\t\tA5000008 /* App */,\n\t\t\t\tA2000001 /* DynamicNotch.swift */,\n\t\t\t\tA5000003 /* Core */,\n\t\t\
+        \t\tA5000004 /* Capability */,\n\t\t\t\tA5000005 /* UI */,\n\t\t\t\tA2000006 /* NotchStateMachine.swift */,\n\t\t\t\
+        \tA2000007 /* NotchGeometry.swift */,\n\t\t\t\tA2000008 /* EventRouter.swift */,\n\t\t\t);\n\t\t\tpath = src;\n\t\t\
+        \tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000003 /* Core */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\t\t\
+        \tA2000002 /* CoreServices.swift */,\n\t\t\t\tA2000003 /* DynamicNotchLogger.swift */,\n\t\t\t\tA2000004 /* PersistenceManager.swift\
+        \ */,\n\t\t\t);\n\t\t\tpath = Core;\n\t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000004 /* Capability */ = {\n\t\
+        \t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\t\t\tA2000005 /* DeviceIdentifier.swift */,\n\t\t\t);\n\t\t\tpath = Capability;\n\
+        \t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000005 /* UI */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\t\
+        \t\tA2000009 /* NotchWindow.swift */,\n\t\t\t\tA2000010 /* NotchViewController.swift */,\n\t\t\t);\n\t\t\tpath = UI;\n\
+        \t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000008 /* App */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\
+        \t\t\tA2000012 /* main.swift */,\n\t\t\t\tA2000013 /* AppDelegate.swift */,\n\t\t\t);\n\t\t\tpath = App;\n\t\t\tsourceTree\
+        \ = \"<group>\";\n\t\t};\n\t\tA5000006 /* tests */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\t\t\tA2000011\
+        \ /* DynamicNotchTests.swift */,\n\t\t\t);\n\t\t\tpath = tests;\n\t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tA5000007\
+        \ /* Products */ = {\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n\t\t\t\tA3000001 /* DynamicNotch.app */,\n\t\t\t\t\
+        A3000002 /* DynamicNotchTests.xctest */,\n\t\t\t);\n\t\t\tname = Products;\n\t\t\tsourceTree = \"<group>\";\n\t\t\
+        };\n/* End PBXGroup section */\n\n/* Begin PBXNativeTarget section */\n\t\tA6000001 /* DynamicNotch */ = {\n\t\t\t\
+        isa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = A8000003 /* Build configuration list for PBXNativeTarget \"\
+        DynamicNotch\" */;\n\t\t\tbuildPhases = (\n\t\t\t\tA7000001 /* Sources */,\n\t\t\t\tA4000001 /* Frameworks */,\n\t\
+        \t\t\tA9000001 /* Resources */,\n\t\t\t);\n\t\t\tbuildRules = (\n\t\t\t);\n\t\t\tdependencies = (\n\t\t\t);\n\t\t\t\
+        name = DynamicNotch;\n\t\t\tproductName = DynamicNotch;\n\t\t\tproductReference = A3000001 /* DynamicNotch.app */;\n\
+        \t\t\tproductType = \"com.apple.product-type.application\";\n\t\t};\n\t\tA6000002 /* DynamicNotchTests */ = {\n\t\t\
+        \tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = A8000004 /* Build configuration list for PBXNativeTarget\
+        \ \"DynamicNotchTests\" */;\n\t\t\tbuildPhases = (\n\t\t\t\tA7000002 /* Sources */,\n\t\t\t\tA4000002 /* Frameworks\
+        \ */,\n\t\t\t\tA9000002 /* Resources */,\n\t\t\t);\n\t\t\tbuildRules = (\n\t\t\t);\n\t\t\tdependencies = (\n\t\t\t\
+        \tA6000003 /* PBXTargetDependency */,\n\t\t\t);\n\t\t\tname = DynamicNotchTests;\n\t\t\tproductName = DynamicNotchTests;\n\
+        \t\t\tproductReference = A3000002 /* DynamicNotchTests.xctest */;\n\t\t\tproductType = \"com.apple.product-type.bundle.unit-test\"\
+        ;\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin PBXProject section */\n\t\tA6000004 /* Project object */\
+        \ = {\n\t\t\tisa = PBXProject;\n\t\t\tattributes = {\n\t\t\t\tBuildIndependentTargetsInParallel = 1;\n\t\t\t\tLastSwiftUpdateCheck\
+        \ = 1500;\n\t\t\t\tLastUpgradeCheck = 1500;\n\t\t\t\tTargetAttributes = {\n\t\t\t\t\tA6000001 = {\n\t\t\t\t\t\tCreatedOnToolsVersion\
+        \ = 15.0;\n\t\t\t\t\t};\n\t\t\t\t\tA6000002 = {\n\t\t\t\t\t\tCreatedOnToolsVersion = 15.0;\n\t\t\t\t\t\tTestTargetID\
+        \ = A6000001;\n\t\t\t\t\t};\n\t\t\t\t};\n\t\t\t};\n\t\t\tbuildConfigurationList = A8000001 /* Build configuration\
+        \ list for PBXProject \"DynamicNotch\" */;\n\t\t\tcompatibilityVersion = \"Xcode 14.0\";\n\t\t\tdevelopmentRegion\
+        \ = en;\n\t\t\thasScannedForEncodings = 0;\n\t\t\tknownRegions = (\n\t\t\t\ten,\n\t\t\t\tBase,\n\t\t\t);\n\t\t\tmainGroup\
+        \ = A5000001;\n\t\t\tproductRefGroup = A5000007 /* Products */;\n\t\t\tprojectDirPath = \"\";\n\t\t\tprojectRoot =\
+        \ \"\";\n\t\t\ttargets = (\n\t\t\t\tA6000001 /* DynamicNotch */,\n\t\t\t\tA6000002 /* DynamicNotchTests */,\n\t\t\t\
+        );\n\t\t};\n/* End PBXProject section */\n\n/* Begin PBXResourcesBuildPhase section */\n\t\tA9000001 /* Resources\
+        \ */ = {\n\t\t\tisa = PBXResourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\t);\n\t\t\
+        \trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n\t\tA9000002 /* Resources */ = {\n\t\t\tisa = PBXResourcesBuildPhase;\n\
+        \t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t\
+        };\n/* End PBXResourcesBuildPhase section */\n\n/* Begin PBXSourcesBuildPhase section */\n\t\tA7000001 /* Sources\
+        \ */ = {\n\t\t\tisa = PBXSourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\t\tA1000013\
+        \ /* AppDelegate.swift in Sources */,\n\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n\t\tA7000002\
+        \ /* Sources */ = {\n\t\t\tisa = PBXSourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n\t\t\
+        \t\tA1000011 /* DynamicNotchTests.swift in Sources */,\n\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\
+        \t};\n/* End PBXSourcesBuildPhase section */\n\n/* Begin PBXTargetDependency section */\n\t\tA6000003 /* PBXTargetDependency\
+        \ */ = {\n\t\t\tisa = PBXTargetDependency;\n\t\t\ttarget = A6000001 /* DynamicNotch */;\n\t\t\ttargetProxy = A6000005\
+        \ /* PBXContainerItemProxy */;\n\t\t};\n/* End PBXTargetDependency section */\n\n/* Begin PBXContainerItemProxy section\
+        \ */\n\t\tA6000005 /* PBXContainerItemProxy */ = {\n\t\t\tisa = PBXContainerItemProxy;\n\t\t\tcontainerPortal = A6000004\
+        \ /* Project object */;\n\t\t\tproxyType = 1;\n\t\t\tremoteGlobalIDString = A6000001;\n\t\t\tremoteInfo = DynamicNotch;\n\
+        \t\t};\n/* End PBXContainerItemProxy section */\n\n/* Begin XCBuildConfiguration section */\n\t\tA8000005 /* Debug\
+        \ */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tALWAYS_SEARCH_USER_PATHS = NO;\n\t\t\
+        \t\tASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;\n\t\t\t\tCLANG_ANALYZER_NONNULL = YES;\n\t\
+        \t\t\tCLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;\n\t\t\t\tCLANG_CXX_LANGUAGE_STANDARD = \"gnu++20\"\
+        ;\n\t\t\t\tCLANG_ENABLE_MODULES = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_ARC = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_WEAK = YES;\n\
+        \t\t\t\tCLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;\n\t\t\t\tCLANG_WARN_BOOL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_COMMA\
+        \ = YES;\n\t\t\t\tCLANG_WARN_CONSTANT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;\n\
+        \t\t\t\tCLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;\n\t\t\t\tCLANG_WARN_DOCUMENTATION_COMMENTS = YES;\n\t\t\t\t\
+        CLANG_WARN_EMPTY_BODY = YES;\n\t\t\t\tCLANG_WARN_ENUM_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_INFINITE_RECURSION = YES;\n\
+        \t\t\t\tCLANG_WARN_INT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF\
+        \ = YES;\n\t\t\t\tCLANG_WARN_OBJC_LITERAL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;\n\t\t\
+        \t\tCLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;\n\t\t\t\tCLANG_WARN_RANGE_LOOP_ANALYSIS = YES;\n\t\t\t\t\
+        CLANG_WARN_STRICT_PROTOTYPES = YES;\n\t\t\t\tCLANG_WARN_SUSPICIOUS_MOVE = YES;\n\t\t\t\tCLANG_WARN_UNGUARDED_AVAILABILITY\
+        \ = YES_AGGRESSIVE;\n\t\t\t\tCLANG_WARN_UNREACHABLE_CODE = YES;\n\t\t\t\tCLANG_WARN__DUPLICATE_METHOD_MATCH = YES;\n\
+        \t\t\t\tCOPY_PHASE_STRIP = NO;\n\t\t\t\tDEBUG_INFORMATION_FORMAT = dwarf;\n\t\t\t\tENABLE_STRICT_OBJC_MSGSEND = YES;\n\
+        \t\t\t\tENABLE_TESTABILITY = YES;\n\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = YES;\n\t\t\t\tGCC_C_LANGUAGE_STANDARD =\
+        \ gnu17;\n\t\t\t\tGCC_DYNAMIC_NO_PIC = NO;\n\t\t\t\tGCC_NO_COMMON_BLOCKS = YES;\n\t\t\t\tGCC_OPTIMIZATION_LEVEL =\
+        \ 0;\n\t\t\t\tGCC_PREPROCESSOR_DEFINITIONS = (\n\t\t\t\t\t\"DEBUG=1\",\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t);\n\t\
+        \t\t\tGCC_WARN_64_TO_32_BIT_CONVERSION = YES;\n\t\t\t\tGCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;\n\t\t\t\tGCC_WARN_UNDECLARED_SELECTOR\
+        \ = YES;\n\t\t\t\tGCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;\n\t\t\t\tGCC_WARN_UNUSED_FUNCTION = YES;\n\t\t\t\t\
+        GCC_WARN_UNUSED_VARIABLE = YES;\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;\n\t\t\t\tLOCALIZATION_PREFERS_STRING_CATALOGS\
+        \ = YES;\n\t\t\t\tMTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;\n\t\t\t\tMTL_FAST_MATH = YES;\n\t\t\t\tONLY_ACTIVE_ARCH\
+        \ = YES;\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSWIFT_ACTIVE_COMPILATION_CONDITIONS = \"DEBUG $(inherited)\";\n\t\t\
+        \t\tSWIFT_OPTIMIZATION_LEVEL = \"-Onone\";\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tA8000006 /* Release */ = {\n\
+        \t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tALWAYS_SEARCH_USER_PATHS = NO;\n\t\t\t\tASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS\
+        \ = YES;\n\t\t\t\tCLANG_ANALYZER_NONNULL = YES;\n\t\t\t\tCLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;\n\
+        \t\t\t\tCLANG_CXX_LANGUAGE_STANDARD = \"gnu++20\";\n\t\t\t\tCLANG_ENABLE_MODULES = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_ARC\
+        \ = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_WEAK = YES;\n\t\t\t\tCLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;\n\t\t\t\tCLANG_WARN_BOOL_CONVERSION\
+        \ = YES;\n\t\t\t\tCLANG_WARN_COMMA = YES;\n\t\t\t\tCLANG_WARN_CONSTANT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS\
+        \ = YES;\n\t\t\t\tCLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;\n\t\t\t\tCLANG_WARN_DOCUMENTATION_COMMENTS = YES;\n\
+        \t\t\t\tCLANG_WARN_EMPTY_BODY = YES;\n\t\t\t\tCLANG_WARN_ENUM_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_INFINITE_RECURSION\
+        \ = YES;\n\t\t\t\tCLANG_WARN_INT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;\n\t\t\t\t\
+        CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;\n\t\t\t\tCLANG_WARN_OBJC_LITERAL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_OBJC_ROOT_CLASS\
+        \ = YES_ERROR;\n\t\t\t\tCLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;\n\t\t\t\tCLANG_WARN_RANGE_LOOP_ANALYSIS\
+        \ = YES;\n\t\t\t\tCLANG_WARN_STRICT_PROTOTYPES = YES;\n\t\t\t\tCLANG_WARN_SUSPICIOUS_MOVE = YES;\n\t\t\t\tCLANG_WARN_UNGUARDED_AVAILABILITY\
+        \ = YES_AGGRESSIVE;\n\t\t\t\tCLANG_WARN_UNREACHABLE_CODE = YES;\n\t\t\t\tCLANG_WARN__DUPLICATE_METHOD_MATCH = YES;\n\
+        \t\t\t\tCOPY_PHASE_STRIP = NO;\n\t\t\t\tDEBUG_INFORMATION_FORMAT = \"dwarf-with-dsym\";\n\t\t\t\tENABLE_NS_ASSERTIONS\
+        \ = NO;\n\t\t\t\tENABLE_STRICT_OBJC_MSGSEND = YES;\n\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = YES;\n\t\t\t\tGCC_C_LANGUAGE_STANDARD\
+        \ = gnu17;\n\t\t\t\tGCC_NO_COMMON_BLOCKS = YES;\n\t\t\t\tGCC_WARN_64_TO_32_BIT_CONVERSION = YES;\n\t\t\t\tGCC_WARN_ABOUT_RETURN_TYPE\
+        \ = YES_ERROR;\n\t\t\t\tGCC_WARN_UNDECLARED_SELECTOR = YES;\n\t\t\t\tGCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;\n\
+        \t\t\t\tGCC_WARN_UNUSED_FUNCTION = YES;\n\t\t\t\tGCC_WARN_UNUSED_VARIABLE = YES;\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET\
+        \ = 17.0;\n\t\t\t\tLOCALIZATION_PREFERS_STRING_CATALOGS = YES;\n\t\t\t\tMTL_ENABLE_DEBUG_INFO = NO;\n\t\t\t\tMTL_FAST_MATH\
+        \ = YES;\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSWIFT_COMPILATION_MODE = wholemodule;\n\t\t\t\tVALIDATE_PRODUCT = YES;\n\
+        \t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tA8000007 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings\
+        \ = {\n\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION\
+        \ = 1;\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = \"Dynamic Notch\";\n\t\
+        \t\t\tINFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;\n\t\t\t\tINFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents\
+        \ = YES;\n\t\t\t\tINFOPLIST_KEY_UILaunchScreen_Generation = YES;\n\t\t\t\tINFOPLIST_KEY_UISupportedInterfaceOrientations_iPad\
+        \ = \"UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft\
+        \ UIInterfaceOrientationLandscapeRight\";\n\t\t\t\tINFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = \"UIInterfaceOrientationPortrait\
+        \ UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight\";\n\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\
+        \t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t);\n\t\t\t\tMARKETING_VERSION = 1.0;\n\
+        \t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.app;\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS\
+        \ = YES;\n\t\t\t\tSWIFT_VERSION = 5.0;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t};\n\t\t\tname = Debug;\n\
+        \t\t};\n\t\tA8000008 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME\
+        \ = AppIcon;\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION = 1;\n\t\t\t\tGENERATE_INFOPLIST_FILE\
+        \ = YES;\n\t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = \"Dynamic Notch\";\n\t\t\t\tINFOPLIST_KEY_UIApplicationSceneManifest_Generation\
+        \ = YES;\n\t\t\t\tINFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;\n\t\t\t\tINFOPLIST_KEY_UILaunchScreen_Generation\
+        \ = YES;\n\t\t\t\tINFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = \"UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown\
+        \ UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight\";\n\t\t\t\tINFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone\
+        \ = \"UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight\";\n\
+        \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\
+        \t\t);\n\t\t\t\tMARKETING_VERSION = 1.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.dynamicnotch.app;\n\t\t\t\tPRODUCT_NAME\
+        \ = \"$(TARGET_NAME)\";\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;\n\t\t\t\tSWIFT_VERSION = 5.0;\n\t\t\t\tTARGETED_DEVICE_FAMILY\
+        \ = \"1,2\";\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tA8000009 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\
+        \t\t\tbuildSettings = {\n\t\t\t\tBUNDLE_LOADER = \"$(TEST_HOST)\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\t\
+        CURRENT_PROJECT_VERSION = 1;\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tMARKETING_VERSION = 1.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER\
+        \ = com.dynamicnotch.tests;\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = NO;\n\t\t\
+        \t\tSWIFT_VERSION = 5.0;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t\tTEST_HOST = \"$(BUILT_PRODUCTS_DIR)/DynamicNotch.app/DynamicNotch\"\
+        ;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tA8000010 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\t\
+        buildSettings = {\n\t\t\t\tBUNDLE_LOADER = \"$(TEST_HOST)\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION\
+        \ = 1;\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tMARKETING_VERSION = 1.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER\
+        \ = com.dynamicnotch.tests;\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = NO;\n\t\t\
+        \t\tSWIFT_VERSION = 5.0;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t\tTEST_HOST = \"$(BUILT_PRODUCTS_DIR)/DynamicNotch.app/DynamicNotch\"\
+        ;\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n/* End XCBuildConfiguration section */\n\n/* Begin XCConfigurationList\
+        \ section */\n\t\tA8000001 /* Build configuration list for PBXProject \"DynamicNotch\" */ = {\n\t\t\tisa = XCConfigurationList;\n\
+        \t\t\tbuildConfigurations = (\n\t\t\t\tA8000005 /* Debug */,\n\t\t\t\tA8000006 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible\
+        \ = 0;\n\t\t\tdefaultConfigurationName = Release;\n\t\t};\n\t\tA8000003 /* Build configuration list for PBXNativeTarget\
+        \ \"DynamicNotch\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tA8000007 /* Debug\
+        \ */,\n\t\t\t\tA8000008 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t\tdefaultConfigurationName\
+        \ = Release;\n\t\t};\n\t\tA8000004 /* Build configuration list for PBXNativeTarget \"DynamicNotchTests\" */ = {\n\t\
+        \t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tA8000009 /* Debug */,\n\t\t\t\tA8000010 /*\
+        \ Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t\tdefaultConfigurationName = Release;\n\t\t\
+        };\n/* End XCConfigurationList section */\n\t};\n\trootObject = A6000004 /* Project object */;\n}\nPROJECT_V3\ncat\
+        \ > DynamicNotchV3.swift <<'SWIFT_V3'\nimport SwiftUI\nimport Combine\nimport UIKit\nimport AVFoundation\nimport LocalAuthentication\n\
+        import CallKit\nimport UniformTypeIdentifiers\nimport MediaPlayer\nimport UserNotifications\n\nstruct IslandEvent:\
+        \ Equatable {\n    var title: String\n    var subtitle: String\n    var icon: String\n    var trailing: String\n \
+        \   var tint: Color\n    var kind: Kind\n    var demo = false\n    enum Kind: String { case charging, timer, music,\
+        \ call, audio, face, torch, mute, record, route, transfer, hotspot, wallet, activity, focus, volume, sport }\n}\n\n\
+        final class IslandModel: NSObject, ObservableObject, CXCallObserverDelegate {\n    @Published var current: IslandEvent?\n\
+        \    @Published var expanded = false\n    @Published var now = Date()\n    @Published var timerEnd: Date?\n    @Published\
+        \ var pausedTimer: TimeInterval?\n    @Published var playing = false\n    @Published var track = \"\"\n    @Published\
+        \ var artist = \"\"\n    @Published var artwork: UIImage?\n    @Published var showPlayer = false\n    @Published var\
+        \ audioLevel: CGFloat = 0.3\n    @Published var demoPlaying = true\n    @Published var demoTimerPaused = false\n \
+        \   private var demoTimerStart = Date()\n    private var demoTimerLeft: TimeInterval = 112\n    private var playlist:\
+        \ [URL] = []\n    private var trackIndex = 0\n    var hasTracks: Bool { !playlist.isEmpty }\n    var duration: TimeInterval\
+        \ { player?.duration ?? 0 }\n    var demoTimerRemaining: TimeInterval { max(0, demoTimerLeft - (demoTimerPaused ?\
+        \ 0 : now.timeIntervalSince(demoTimerStart))) }\n    var timerDisplay: String { current?.demo == true ? clock(demoTimerRemaining)\
+        \ : clock(remaining) }\n    var musicColor: Color { .white }\n    @Published var recording = false\n    @Published\
+        \ var torch = false\n    @Published var message = \"\"\n    @Published var timerMinutes = 15\n    private var player:\
+        \ AVAudioPlayer?\n    private var recorder: AVAudioRecorder?\n    private var recordingStart: Date?\n    private var\
+        \ callStart: Date?\n    private var activeCall = false\n    private var pulse: Timer?\n    private var expiry: DispatchWorkItem?\n\
+        \    private let callObserver = CXCallObserver()\n    private var observers: [NSObjectProtocol] = []\n    private\
+        \ var lastBattery: UIDevice.BatteryState = .unknown\n    private var lastRoute = \"\"\n    private var audioSessionConfigured\
+        \ = false\n    private var musicDuration: TimeInterval { player?.duration ?? 0 }\n    var remaining: TimeInterval\
+        \ { max(0, pausedTimer ?? timerEnd?.timeIntervalSince(now) ?? 0) }\n    var musicTime: TimeInterval { player?.currentTime\
+        \ ?? 0 }\n    var musicProgress: Double { musicDuration > 0 ? min(1, max(0, musicTime / musicDuration)) : 0 }\n  \
+        \  var timerProgress: Double { min(1, max(0, remaining / Double(max(1, timerMinutes) * 60))) }\n    var battery: String\
+        \ { let level = UIDevice.current.batteryLevel; return level < 0 ? \"—\" : \"\\(Int(level * 100))%\" }\n    func clock(_\
+        \ seconds: TimeInterval) -> String { let s = max(0, Int(seconds.rounded(.up))); return String(format: \"%02d:%02d\"\
+        , s / 60, s % 60) }\n    var recordingTime: String { clock(recordingStart.map { now.timeIntervalSince($0) } ?? 0)\
+        \ }\n    var callTime: String { clock(callStart.map { now.timeIntervalSince($0) } ?? 0) }\n    var activeLabel: String\
+        \ {\n        guard let e = current else { return \"\" }\n        if e.demo { return e.kind == .timer ? timerDisplay\
+        \ : e.trailing }\n        switch e.kind {\n        case .timer: return clock(remaining)\n        case .charging: return\
+        \ battery\n        case .call: return callTime\n        case .record: return recordingTime\n        default: return\
+        \ e.trailing\n        }\n    }\n    override init() {\n        super.init()\n        UIDevice.current.isBatteryMonitoringEnabled\
+        \ = true\n        lastBattery = UIDevice.current.batteryState\n        lastRoute = AVAudioSession.sharedInstance().currentRoute.outputs.map(\\\
+        .portName).joined(separator: \", \")\n        callObserver.setDelegate(self, queue: .main)\n        let nc = NotificationCenter.default\n\
+        \        observers.append(nc.addObserver(forName: UIDevice.batteryStateDidChangeNotification, object: nil, queue:\
+        \ .main) { [weak self] _ in self?.batteryChanged() })\n        observers.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification,\
+        \ object: nil, queue: .main) { [weak self] _ in self?.routeChanged() })\n        observers.append(nc.addObserver(forName:\
+        \ UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in self?.tick() })\n \
+        \       pulse = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tick() }\n  \
+        \      setupRemoteCommands()\n        if lastBattery == .charging || lastBattery == .full { charging() }\n    }\n\
+        \    deinit { pulse?.invalidate(); expiry?.cancel(); observers.forEach { NotificationCenter.default.removeObserver($0)\
+        \ } }\n    func present(_ event: IslandEvent, seconds: Double? = nil, open: Bool = false) {\n        expiry?.cancel()\n\
+        \        withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { current = event; expanded = open }\n    \
+        \    if let seconds = seconds {\n            let job = DispatchWorkItem { [weak self] in self?.restore() }\n     \
+        \       expiry = job; DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: job)\n        }\n    }\n\
+        \    func restore() {\n        expiry?.cancel()\n        if activeCall { present(.init(title: \"Chamada\", subtitle:\
+        \ \"Em andamento\", icon: \"phone.fill\", trailing: \"\", tint: .green, kind: .call)) }\n        else if recording\
+        \ { present(.init(title: \"Gravando\", subtitle: \"Gravador do app\", icon: \"waveform\", trailing: \"\", tint: .red,\
+        \ kind: .record)) }\n        else if timerEnd != nil || pausedTimer != nil { showTimer() }\n        else if player\
+        \ != nil { showMusic() }\n        else if torch { present(.init(title: \"Lanterna\", subtitle: \"Ligada\", icon: \"\
+        flashlight.on.fill\", trailing: \"\", tint: .white, kind: .torch)) }\n        else { withAnimation(.spring(response:\
+        \ 0.42, dampingFraction: 0.82)) { current = nil; expanded = false } }\n    }\n    func toggleExpansion() { guard current\
+        \ != nil else { return }; withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { expanded.toggle() }; UISelectionFeedbackGenerator().selectionChanged()\
+        \ }\n    func tick() {\n        now = Date()\n        if let player, player.isPlaying { player.updateMeters(); audioLevel\
+        \ = CGFloat(max(0.08, min(1, (player.averagePower(forChannel: 0) + 50) / 50))) }\n        if let end = timerEnd, end\
+        \ <= now { timerEnd = nil; pausedTimer = nil; present(.init(title: \"Timer concluído\", subtitle: \"Tempo esgotado\"\
+        , icon: \"timer\", trailing: \"00:00\", tint: .orange, kind: .timer), seconds: 4, open: true) }\n        if playing\
+        \ && player?.isPlaying != true {\n            if let player, player.currentTime >= player.duration - 0.3, trackIndex\
+        \ + 1 < playlist.count { changeTrack(1) }\n            else { playing = false; updateNowPlaying() }\n        }\n \
+        \   }\n    private func charging() { present(.init(title: \"Carregando\", subtitle: \"Bateria do iPhone\", icon: \"\
+        bolt.circle.fill\", trailing: battery, tint: .green, kind: .charging), seconds: 3) }\n    private func batteryChanged()\
+        \ { let s = UIDevice.current.batteryState; defer { lastBattery = s }; if s != lastBattery { if s == .charging || s\
+        \ == .full { charging() } else if current?.kind == .charging && current?.demo == false { restore() } } }\n    func\
+        \ showTimer() { present(.init(title: \"Timer\", subtitle: pausedTimer == nil ? \"Em andamento\" : \"Pausado\", icon:\
+        \ \"timer\", trailing: \"\", tint: .orange, kind: .timer)) }\n    func startTimer() { pausedTimer = nil; timerEnd\
+        \ = Date().addingTimeInterval(Double(timerMinutes * 60)); now = Date(); showTimer(); scheduleAlert() }\n    func pauseTimer()\
+        \ { if let end = timerEnd { pausedTimer = max(0, end.timeIntervalSinceNow); timerEnd = nil; UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:\
+        \ [\"island-timer\"]) } else if let paused = pausedTimer { timerEnd = Date().addingTimeInterval(paused); pausedTimer\
+        \ = nil; scheduleAlert() }; showTimer() }\n    func stopTimer() { timerEnd = nil; pausedTimer = nil; UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:\
+        \ [\"island-timer\"]); restore() }\n    private func scheduleAlert() { guard let end = timerEnd else { return }; UNUserNotificationCenter.current().requestAuthorization(options:\
+        \ [.alert, .sound]) { allowed, _ in guard allowed else { return }; let content = UNMutableNotificationContent(); content.title\
+        \ = \"Timer concluído\"; content.sound = .default; let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1,\
+        \ end.timeIntervalSinceNow), repeats: false); UNUserNotificationCenter.current().add(UNNotificationRequest(identifier:\
+        \ \"island-timer\", content: content, trigger: trigger)) } }\n    private func configureAudio(_ category: AVAudioSession.Category)\
+        \ throws { let session = AVAudioSession.sharedInstance(); try session.setCategory(category); try session.setActive(true);\
+        \ audioSessionConfigured = true }\n    func loadMusic(_ urls: [URL]) {\n        guard !recording else { message =\
+        \ \"Encerre a gravação primeiro.\"; return }\n        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,\
+        \ isDirectory: true)\n        do {\n            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories:\
+        \ true)\n            var copies: [URL] = []\n            for (index, url) in urls.enumerated() {\n               \
+        \ let access = url.startAccessingSecurityScopedResource()\n                defer { if access { url.stopAccessingSecurityScopedResource()\
+        \ } }\n                let sub = folder.appendingPathComponent(String(index), isDirectory: true)\n               \
+        \ try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)\n                let dest =\
+        \ sub.appendingPathComponent(url.lastPathComponent)\n                try FileManager.default.copyItem(at: url, to:\
+        \ dest)\n                copies.append(dest)\n            }\n            guard !copies.isEmpty else { return }\n \
+        \           player?.stop(); playlist = copies; trackIndex = 0; playTrack()\n        } catch { message = error.localizedDescription\
+        \ }\n    }\n    private func playTrack() {\n        guard playlist.indices.contains(trackIndex) else { return }\n\
+        \        let url = playlist[trackIndex]\n        do {\n            try configureAudio(.playback)\n            let\
+        \ next = try AVAudioPlayer(contentsOf: url)\n            player?.stop(); player = next\n            track = url.deletingPathExtension().lastPathComponent;\
+        \ artist = \"\"; artwork = nil\n            let asset = AVURLAsset(url: url)\n            for item in asset.commonMetadata\
+        \ {\n                switch item.commonKey {\n                case .commonKeyTitle: if let title = item.stringValue,\
+        \ !title.isEmpty { track = title }\n                case .commonKeyArtist: artist = item.stringValue ?? \"\"\n   \
+        \             case .commonKeyArtwork: if let data = item.dataValue { artwork = UIImage(data: data) }\n           \
+        \     default: break\n                }\n            }\n            next.isMeteringEnabled = true; next.prepareToPlay();\
+        \ playing = next.play()\n            showMusic(); updateNowPlaying()\n        } catch { message = \"Não foi possível\
+        \ abrir o áudio: \\(error.localizedDescription)\" }\n    }\n    func showMusic() { present(.init(title: track.isEmpty\
+        \ ? \"Música\" : track, subtitle: artist.isEmpty ? \"Áudio local\" : artist, icon: \"music.note\", trailing: \"\"\
+        , tint: .white, kind: .music)) }\n    func setPlaying(_ value: Bool) {\n        guard let player else { return }\n\
+        \        if value { playing = player.play() } else { player.pause(); playing = false }\n        updateNowPlaying()\n\
+        \    }\n    func toggleMusic() { setPlaying(!playing) }\n    func changeTrack(_ delta: Int) {\n        guard !playlist.isEmpty\
+        \ else { return }\n        if delta < 0 && musicTime > 3 { seek(-musicTime); return }\n        let keepExpanded =\
+        \ expanded\n        trackIndex = (trackIndex + delta + playlist.count) % playlist.count\n        playTrack(); expanded\
+        \ = keepExpanded\n    }\n    func seek(_ delta: Double) { guard let player else { return }; player.currentTime = min(player.duration,\
+        \ max(0, player.currentTime + delta)); updateNowPlaying() }\n    func seekFraction(_ fraction: Double) { guard let\
+        \ player else { return }; player.currentTime = player.duration * min(1, max(0, fraction)); updateNowPlaying() }\n\
+        \    private func updateNowPlaying() {\n        guard player != nil else { return }\n        var info: [String: Any]\
+        \ = [MPMediaItemPropertyTitle: track, MPMediaItemPropertyArtist: artist, MPMediaItemPropertyPlaybackDuration: duration,\
+        \ MPNowPlayingInfoPropertyElapsedPlaybackTime: musicTime, MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0]\n\
+        \        if let image = artwork { info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) {\
+        \ _ in image } }\n        MPNowPlayingInfoCenter.default().nowPlayingInfo = info\n    }\n    private func setupRemoteCommands()\
+        \ {\n        let remote = MPRemoteCommandCenter.shared()\n        remote.playCommand.addTarget { [weak self] _ in\
+        \ DispatchQueue.main.async { self?.setPlaying(true) }; return .success }\n        remote.pauseCommand.addTarget {\
+        \ [weak self] _ in DispatchQueue.main.async { self?.setPlaying(false) }; return .success }\n        remote.togglePlayPauseCommand.addTarget\
+        \ { [weak self] _ in DispatchQueue.main.async { self?.toggleMusic() }; return .success }\n        remote.nextTrackCommand.addTarget\
+        \ { [weak self] _ in DispatchQueue.main.async { self?.changeTrack(1) }; return .success }\n        remote.previousTrackCommand.addTarget\
+        \ { [weak self] _ in DispatchQueue.main.async { self?.changeTrack(-1) }; return .success }\n        remote.changePlaybackPositionCommand.addTarget\
+        \ { [weak self] event in\n            guard let event = event as? MPChangePlaybackPositionCommandEvent else { return\
+        \ .commandFailed }\n            DispatchQueue.main.async { if let self, self.duration > 0 { self.seekFraction(event.positionTime\
+        \ / self.duration) } }; return .success\n        }\n    }\n    func tapIsland() {\n        guard let event = current\
+        \ else { return }\n        if event.kind == .music && !expanded { showPlayer = true }\n        else { toggleExpansion()\
+        \ }\n    }\n    func toggleDemoTimer() {\n        if demoTimerPaused { demoTimerStart = Date(); demoTimerPaused =\
+        \ false }\n        else { demoTimerLeft = demoTimerRemaining; demoTimerPaused = true }\n    }\n    func toggleTorch()\
+        \ { guard let device = AVCaptureDevice.default(for: .video), device.hasTorch else { message = \"Lanterna indisponível.\"\
+        ; return }; do { try device.lockForConfiguration(); defer { device.unlockForConfiguration() }; if device.torchMode\
+        \ == .on { device.torchMode = .off; torch = false; restore() } else { try device.setTorchModeOn(level: 0.75); torch\
+        \ = true; present(.init(title: \"Lanterna\", subtitle: \"Ligada\", icon: \"flashlight.on.fill\", trailing: \"\", tint:\
+        \ .white, kind: .torch)) } } catch { message = error.localizedDescription } }\n    func authenticate() { let ctx =\
+        \ LAContext(); var error: NSError?; guard ctx.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)\
+        \ else { message = error?.localizedDescription ?? \"Biometria indisponível\"; return }; ctx.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics,\
+        \ localizedReason: \"Testar autenticação do Dynamic Notch\") { [weak self] success, _ in DispatchQueue.main.async\
+        \ { self?.present(.init(title: success ? \"Face ID\" : \"Não autenticado\", subtitle: success ? \"Autenticação concluída\"\
+        \ : \"Tente novamente\", icon: success ? \"checkmark.circle.fill\" : \"faceid\", trailing: \"\", tint: success ? .green\
+        \ : .white, kind: .face), seconds: 2, open: true) } } }\n    func toggleRecording() { if recording { recorder?.stop();\
+        \ recorder = nil; recording = false; recordingStart = nil; if audioSessionConfigured { try? AVAudioSession.sharedInstance().setActive(false,\
+        \ options: .notifyOthersOnDeactivation) }; restore(); return }; guard !playing else { message = \"Pause a música antes\
+        \ de gravar.\"; return }; AVAudioApplication.requestRecordPermission { [weak self] allowed in DispatchQueue.main.async\
+        \ { guard let self = self else { return }; guard allowed else { self.message = \"Permissão de microfone negada.\"\
+        ; return }; do { try self.configureAudio(.record); let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"\
+        notch-\\(UUID().uuidString).m4a\"); self.recorder = try AVAudioRecorder(url: url, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC,\
+        \ AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1]); guard self.recorder?.record() == true else { self.message =\
+        \ \"Não foi possível gravar.\"; return }; self.recordingStart = Date(); self.recording = true; self.restore() } catch\
+        \ { self.message = error.localizedDescription } } } }\n    private func routeChanged() { let route = AVAudioSession.sharedInstance().currentRoute.outputs;\
+        \ let name = route.map(\\.portName).joined(separator: \", \"); guard name != lastRoute else { return }; lastRoute\
+        \ = name; if route.contains(where: { [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .headphones].contains($0.portType)\
+        \ }) { present(.init(title: name, subtitle: \"Saída de áudio conectada\", icon: \"headphones\", trailing: \"\", tint:\
+        \ .white, kind: .audio), seconds: 3, open: true) } }\n    func callObserver(_ callObserver: CXCallObserver, callChanged\
+        \ call: CXCall) { let active = callObserver.calls.contains { $0.hasConnected && !$0.hasEnded }; if active && !activeCall\
+        \ { callStart = Date() }; activeCall = active; if !active { callStart = nil }; if active || current?.kind == .call\
+        \ { restore() } }\n    func previewRing() { present(.init(title: \"Toque\", subtitle: \"Modo silencioso desativado\"\
+        , icon: \"bell.fill\", trailing: \"\", tint: .white, kind: .mute, demo: true), seconds: nil) }\n    func preview(_\
+        \ kind: IslandEvent.Kind) {\n        if kind == .timer { demoTimerStart = Date(); demoTimerLeft = 112; demoTimerPaused\
+        \ = false }\n        if kind == .music { demoPlaying = true }\n        let data: (String, String, String, String,\
+        \ Color); switch kind {\n        case .charging: data = (\"Carregando\", \"Bateria\", \"bolt.circle.fill\", \"85%\"\
+        , .green)\n        case .mute: data = (\"Silencioso\", \"Modo silencioso ativado\", \"bell.slash.fill\", \"\", .red)\n\
+        \        case .timer: data = (\"Timer\", \"Em andamento\", \"timer\", \"14:59\", .orange)\n        case .music: data\
+        \ = (\"Faixa de demonstração\", \"Artista • Prévia\", \"music.note\", \"\", .white)\n        case .call: data = (\"\
+        Contato\", \"celular • Prévia\", \"phone.fill\", \"00:15\", .green)\n        case .audio: data = (\"AirPods\", \"\
+        Conectados\", \"airpodspro\", \"100%\", .green)\n        case .face: data = (\"Face ID\", \"Autenticado\", \"faceid\"\
+        , \"\", .green)\n        case .torch: data = (\"Lanterna\", \"Ligada\", \"flashlight.on.fill\", \"\", .white)\n  \
+        \      case .record: data = (\"Gravação\", \"Em andamento\", \"waveform\", \"00:24\", .red)\n        case .route:\
+        \ data = (\"Vire à direita\", \"Em 200 metros\", \"arrow.turn.up.right\", \"200 m\", .blue)\n        case .transfer:\
+        \ data = (\"AirDrop\", \"Enviando arquivo\", \"airdrop\", \"75%\", .blue)\n        case .hotspot: data = (\"Acesso\
+        \ pessoal\", \"Conectado\", \"personalhotspot\", \"1\", .green)\n        case .wallet: data = (\"Pagamento\", \"Concluído\"\
+        , \"checkmark.circle.fill\", \"\", .green)\n        case .activity: data = (\"Atividade ao vivo\", \"Pedido em andamento\"\
+        , \"bag.fill\", \"12 min\", .white)\n        case .focus: data = (\"Não Perturbe\", \"Foco ativado\", \"moon.fill\"\
+        , \"\", .purple)\n        case .volume: data = (\"Volume\", \"Saída de áudio\", \"speaker.wave.2.fill\", \"60%\",\
+        \ .white)\n        case .sport: data = (\"Placar\", \"Partida em andamento\", \"sportscourt.fill\", \"2–1\", .white)\n\
+        \        }; present(.init(title: data.0, subtitle: data.1, icon: data.2, trailing: data.3, tint: data.4, kind: kind,\
+        \ demo: true), seconds: nil, open: kind == .face || kind == .call) }\n}\n\nstruct TopNotch: Shape {\n    var radius:\
+        \ CGFloat\n    func path(in rect: CGRect) -> Path { let r = min(radius, rect.width / 2, rect.height); var p = Path();\
+        \ p.move(to: .zero); p.addLine(to: CGPoint(x: rect.maxX, y: 0)); p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY\
+        \ - r)); p.addQuadCurve(to: CGPoint(x: rect.maxX-r, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.maxY));\
+        \ p.addLine(to: CGPoint(x: r, y: rect.maxY)); p.addQuadCurve(to: CGPoint(x: 0, y: rect.maxY-r), control: CGPoint(x:\
+        \ 0, y: rect.maxY)); p.closeSubpath(); return p }\n    var animatableData: CGFloat { get { radius } set { radius =\
+        \ newValue } }\n}\nstruct Waveform: View {\n    let color: Color; let running: Bool; let date: Date\n    var strength:\
+        \ CGFloat = 0.8\n    var body: some View {\n        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !running))\
+        \ { time in\n            HStack(spacing: 2) {\n                ForEach(0..<7) { i in\n                    let phase\
+        \ = time.date.timeIntervalSinceReferenceDate * 10 + Double(i) * 1.15\n                    Capsule().fill(color).frame(width:\
+        \ 2.5, height: running ? 3 + 18 * strength * CGFloat(abs(sin(phase))) : 3)\n                }\n            }.frame(height:\
+        \ 23)\n        }\n    }\n}\nstruct AlbumTile: View {\n    var image: UIImage?; var size: CGFloat\n    var body: some\
+        \ View {\n        Group {\n            if let image { Image(uiImage: image).resizable().scaledToFill() }\n       \
+        \     else { ZStack { LinearGradient(colors: [.indigo, .purple, .black], startPoint: .topLeading, endPoint: .bottomTrailing);\
+        \ Image(systemName: \"music.note\").font(.system(size: size * 0.48, weight: .semibold)).foregroundStyle(.white) }\
+        \ }\n        }.frame(width: size, height: size).clipShape(RoundedRectangle(cornerRadius: size * 0.18))\n    }\n}\n\
+        struct FaceGlyph: View {\n    var success: Bool\n    @State private var progress = 0.0\n    var body: some View {\n\
+        \        ZStack {\n            Circle().stroke(.green.opacity(0.18), lineWidth: 3.4)\n            Circle().trim(from:\
+        \ 0, to: progress).stroke(success ? Color.green : Color.red, style: StrokeStyle(lineWidth: 3.4, lineCap: .round)).rotationEffect(.degrees(-90))\n\
+        \            if success {\n                Image(systemName: \"face.smiling\").font(.system(size: 43, weight: .light)).foregroundStyle(.green).scaleEffect(progress\
+        \ > 0.8 ? 1 : 0.65).opacity(progress > 0.8 ? 1 : 0)\n            } else { Image(systemName: \"xmark\").font(.system(size:\
+        \ 27, weight: .medium)).foregroundStyle(.red).opacity(progress > 0.8 ? 1 : 0) }\n        }.frame(width: 64, height:\
+        \ 64).onAppear { progress = 0; withAnimation(.easeInOut(duration: 0.65)) { progress = 1 } }\n    }\n}\nstruct MusicPanel:\
+        \ View {\n    @ObservedObject var m: IslandModel\n    let event: IslandEvent\n    var body: some View {\n        VStack(spacing:\
+        \ 9) {\n            HStack(spacing: 10) {\n                AlbumTile(image: event.demo ? nil : m.artwork, size: 47)\n\
+        \                VStack(alignment: .leading, spacing: 3) {\n                    Text(event.title).font(.system(size:\
+        \ 15, weight: .semibold)).lineLimit(1)\n                    Text(event.subtitle).font(.system(size: 12)).foregroundStyle(.gray).lineLimit(1)\n\
+        \                }; Spacer(minLength: 4)\n                Waveform(color: .white, running: event.demo ? m.demoPlaying\
+        \ : m.playing, date: m.now, strength: event.demo ? 0.8 : m.audioLevel)\n            }\n            HStack(spacing:\
+        \ 7) {\n                Text(event.demo ? \"2:10\" : m.clock(m.musicTime)).font(.system(size: 10)).monospacedDigit().foregroundStyle(.gray)\n\
+        \                GeometryReader { g in\n                    ZStack(alignment: .leading) {\n                      \
+        \  Capsule().fill(.white.opacity(0.2))\n                        Capsule().fill(.white).frame(width: g.size.width *\
+        \ CGFloat(event.demo ? 0.46 : m.musicProgress))\n                    }.contentShape(Rectangle()).gesture(DragGesture(minimumDistance:\
+        \ 0).onChanged { value in if !event.demo { m.seekFraction(Double(value.location.x / max(g.size.width, 1))) } })\n\
+        \                }.frame(height: 5)\n                Text(event.demo ? \"−2:35\" : \"−\" + m.clock(max(0, m.duration-m.musicTime))).font(.system(size:\
+        \ 10)).monospacedDigit().foregroundStyle(.gray)\n            }.frame(height: 16)\n            HStack(spacing: 35)\
+        \ {\n                Button { if !event.demo { m.changeTrack(-1) } } label: { Image(systemName: \"backward.fill\"\
+        ).frame(width: 42, height: 34) }\n                Button { if event.demo { m.demoPlaying.toggle() } else { m.toggleMusic()\
+        \ } } label: { Image(systemName: (event.demo ? m.demoPlaying : m.playing) ? \"pause.fill\" : \"play.fill\").frame(width:\
+        \ 42, height: 34) }\n                Button { if !event.demo { m.changeTrack(1) } } label: { Image(systemName: \"\
+        forward.fill\").frame(width: 42, height: 34) }\n            }.font(.system(size: 25, weight: .semibold)).buttonStyle(.plain)\n\
+        \        }.foregroundStyle(.white)\n    }\n}\nstruct PlayerSheet: View {\n    @ObservedObject var m: IslandModel\n\
+        \    @Environment(\\.dismiss) private var dismiss\n    var body: some View {\n        VStack(spacing: 24) {\n    \
+        \        HStack { Text(\"Reproduzindo\").font(.headline); Spacer(); Button(\"Fechar\") { dismiss() } }\n         \
+        \   AlbumTile(image: m.current?.demo == true ? nil : m.artwork, size: 200)\n            if let event = m.current,\
+        \ event.kind == .music { MusicPanel(m: m, event: event) }\n            if m.current?.demo == true { Text(\"Prévia\
+        \ visual do player\").font(.caption).foregroundStyle(.secondary) }\n            Spacer()\n        }.padding(24).presentationDetents([.medium,\
+        \ .large]).preferredColorScheme(.dark)\n    }\n}\nstruct NotchView: View {\n    @ObservedObject var m: IslandModel\n\
+        \    let screenWidth: CGFloat\n    let top: CGFloat\n    let physicalWidth: CGFloat\n    private var batterySymbol:\
+        \ String {\n        let level = UIDevice.current.batteryLevel\n        switch level {\n        case 0.75...1: return\
+        \ \"battery.100percent\"\n        case 0.5..<0.75: return \"battery.75percent\"\n        case 0.25..<0.5: return \"\
+        battery.50percent\"\n        default: return \"battery.25percent\"\n        }\n    }\n    private func roundButton(_\
+        \ symbol: String, tint: Color, action: @escaping () -> Void) -> some View {\n        Button(action: action) { Image(systemName:\
+        \ symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white).frame(width: 34, height: 34).background(tint,\
+        \ in: Circle()) }.buttonStyle(.plain)\n    }\n    @ViewBuilder private func leading(_ e: IslandEvent, width: CGFloat)\
+        \ -> some View {\n        switch e.kind {\n        case .music: AlbumTile(image: e.demo ? nil : m.artwork, size: 23)\n\
+        \        case .charging: Text(\"Carga\").font(.system(size: 11, weight: .medium)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)\n\
+        \        case .call: HStack(spacing: 3) { Image(systemName: \"phone.fill\").font(.system(size: 10)); Text(m.activeLabel).font(.system(size:\
+        \ 10, weight: .medium)).monospacedDigit().minimumScaleFactor(0.65) }.foregroundStyle(.green).lineLimit(1)\n      \
+        \  case .record: Waveform(color: .red, running: true, date: m.now)\n        default: Image(systemName: e.icon).font(.system(size:\
+        \ 17, weight: .medium)).foregroundStyle(e.tint)\n        }\n    }\n    @ViewBuilder private func trailing(_ e: IslandEvent)\
+        \ -> some View {\n        switch e.kind {\n        case .music: Waveform(color: .white, running: e.demo ? m.demoPlaying\
+        \ : m.playing, date: m.now, strength: e.demo ? 0.8 : m.audioLevel)\n        case .call: Waveform(color: .green, running:\
+        \ true, date: m.now)\n        case .charging: HStack(spacing: 3) { Text(m.activeLabel).font(.system(size: 11, weight:\
+        \ .semibold)).monospacedDigit(); Image(systemName: e.demo ? \"battery.75percent\" : batterySymbol).font(.system(size:\
+        \ 14)) }.foregroundStyle(.green).lineLimit(1).minimumScaleFactor(0.65)\n        case .audio: Circle().trim(from: 0,\
+        \ to: 0.82).stroke(.green, style: StrokeStyle(lineWidth: 1.8, lineCap: .round)).rotationEffect(.degrees(-90)).frame(width:\
+        \ 16, height: 16)\n        case .mute: Text(e.tint == .red ? \"Silent\" : \"Ring\").font(.system(size: 11)).foregroundStyle(e.tint).lineLimit(1)\n\
+        \        default: Text(m.activeLabel).font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(e.tint).lineLimit(1).minimumScaleFactor(0.65)\n\
+        \        }\n    }\n    @ViewBuilder private func panel(_ e: IslandEvent) -> some View {\n        switch e.kind {\n\
+        \        case .music: MusicPanel(m: m, event: e)\n        case .timer:\n            HStack(spacing: 8) {\n       \
+        \         let paused = e.demo ? m.demoTimerPaused : m.pausedTimer != nil\n                roundButton(paused ? \"\
+        play.fill\" : \"pause.fill\", tint: .orange.opacity(0.35)) { if e.demo { m.toggleDemoTimer() } else { m.pauseTimer()\
+        \ } }\n                roundButton(\"xmark\", tint: .white.opacity(0.14)) { if e.demo { m.restore() } else { m.stopTimer()\
+        \ } }\n                Spacer(minLength: 2)\n                VStack(alignment: .trailing, spacing: 0) { Text(m.timerDisplay).font(.system(size:\
+        \ 35, weight: .light)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.65); Text(\"Timer\").font(.system(size:\
+        \ 11)) }.foregroundStyle(.orange)\n            }\n        case .call:\n            HStack(spacing: 8) {\n        \
+        \        Image(systemName: \"person.crop.circle.fill\").font(.system(size: 39)).foregroundStyle(.gray)\n         \
+        \       VStack(alignment: .leading, spacing: 3) { Text(e.demo ? \"celular\" : \"Chamada ativa\").font(.system(size:\
+        \ 11)).foregroundStyle(.gray); Text(e.title).font(.system(size: 14, weight: .semibold)).lineLimit(1) }\n         \
+        \       Spacer(minLength: 1)\n                if e.demo { roundButton(\"phone.down.fill\", tint: .red) { m.restore()\
+        \ }; roundButton(\"phone.fill\", tint: .green) { m.toggleExpansion() } }\n                else { Text(m.callTime).font(.system(size:\
+        \ 17)).monospacedDigit().foregroundStyle(.green) }\n            }.foregroundStyle(.white)\n        case .charging:\n\
+        \            HStack { Text(\"Carregando\").font(.system(size: 16, weight: .medium)); Spacer(); Text(m.activeLabel).font(.system(size:\
+        \ 17, weight: .semibold)).foregroundStyle(.green); Image(systemName: e.demo ? \"battery.75percent\" : batterySymbol).font(.system(size:\
+        \ 28)).foregroundStyle(.green) }.foregroundStyle(.white)\n        case .audio:\n            HStack { Image(systemName:\
+        \ e.demo ? \"airpodspro\" : e.icon).font(.system(size: 38)); VStack(alignment: .leading) { Text(e.title).font(.headline).lineLimit(1);\
+        \ Text(e.subtitle).font(.caption).foregroundStyle(.gray) }; Spacer(); if e.demo { Text(e.trailing).foregroundStyle(.green).font(.headline)\
+        \ } }.foregroundStyle(.white)\n        default:\n            HStack(spacing: 12) { Image(systemName: e.icon).font(.system(size:\
+        \ 30)).foregroundStyle(e.tint); VStack(alignment: .leading) { Text(e.title).font(.system(size: 15, weight: .semibold));\
+        \ Text(e.subtitle).font(.system(size: 12)).foregroundStyle(.gray) }; Spacer(); Text(m.activeLabel).font(.system(size:\
+        \ 15)).foregroundStyle(e.tint) }.foregroundStyle(.white)\n        }\n    }\n    var body: some View {\n        let\
+        \ normal = min(screenWidth - 10, physicalWidth)\n        let wide = min(screenWidth - 16, max(normal + 112, screenWidth\
+        \ * 0.87))\n        let face = m.current?.kind == .face\n        let opened = m.expanded || face\n        let width\
+        \ = m.current == nil ? normal : (face ? normal : wide)\n        let extra: CGFloat = face ? 84 : (m.current?.kind\
+        \ == .music ? 134 : 62)\n        let h = m.current == nil ? max(29, top - 15) : (opened ? top + extra : max(36, top\
+        \ - 7))\n        ZStack(alignment: .top) {\n            TopNotch(radius: opened ? 30 : 18).fill(.black)\n        \
+        \    if let e = m.current {\n                if face {\n                    FaceGlyph(success: e.demo || e.tint ==\
+        \ .green).id(e.title).padding(.top, top + 7).onTapGesture { m.restore() }\n                } else {\n            \
+        \        HStack(spacing: 0) {\n                        leading(e, width: (wide-normal)/2).frame(width: (wide-normal)/2)\n\
+        \                        Spacer(minLength: normal)\n                        trailing(e).frame(width: (wide-normal)/2)\n\
+        \                    }.frame(width: wide, height: max(29, top - 10)).contentShape(Rectangle())\n                 \
+        \       .gesture(LongPressGesture(minimumDuration: 0.32).exclusively(before: TapGesture()).onEnded { result in\n \
+        \                           switch result { case .first: m.toggleExpansion(); case .second: m.tapIsland() }\n    \
+        \                    }).padding(.top, 2).opacity(opened ? 0.22 : 1)\n                    if opened {\n           \
+        \             panel(e).padding(.horizontal, 16).padding(.top, top + 1).transition(.opacity.combined(with: .scale(scale:\
+        \ 0.92, anchor: .top)))\n                    }\n                }\n            }\n        }.frame(width: width, height:\
+        \ h, alignment: .top).clipped().accessibilityLabel(m.current?.title ?? \"Notch\").accessibilityHint(\"Toque ou segure\
+        \ para abrir os controles\")\n    }\n}\n\nstruct ContentView: View {\n    @StateObject private var m = IslandModel()\n\
+        \    @State private var picker = false\n    @AppStorage(\"notchWidthV3\") private var notchWidth = 209.0\n    private\
+        \ let demos: [(String, IslandEvent.Kind)] = [(\"Carregamento\", .charging), (\"Silencioso\", .mute), (\"Timer\", .timer),\
+        \ (\"Música\", .music), (\"Chamada\", .call), (\"AirPods\", .audio), (\"Face ID\", .face), (\"Lanterna\", .torch),\
+        \ (\"Gravação\", .record), (\"Mapas\", .route), (\"AirDrop\", .transfer), (\"Acesso pessoal\", .hotspot), (\"Apple\
+        \ Pay\", .wallet), (\"Pedido\", .activity), (\"Foco\", .focus), (\"Volume\", .volume), (\"Esportes\", .sport)]\n \
+        \   var body: some View { GeometryReader { g in\n        let top = max(44, g.safeAreaInsets.top)\n        ZStack(alignment:\
+        \ .top) {\n            Color(red: 0.055, green: 0.06, blue: 0.075).ignoresSafeArea()\n            ScrollView { VStack(alignment:\
+        \ .leading, spacing: 20) {\n                VStack(alignment: .leading, spacing: 5) { Text(\"Dynamic Notch\").font(.system(size:\
+        \ 32, weight: .bold)); Text(\"Laboratório • iPhone 11\").foregroundStyle(.secondary); Text(\"Toque na música para\
+        \ abrir o player. Segure para expandir. As prévias não alteram o sistema.\").font(.footnote).foregroundStyle(.secondary)\
+        \ }\n                VStack(alignment: .leading, spacing: 12) { Text(\"Ajuste do notch\").font(.headline); HStack\
+        \ { Text(\"Largura física\"); Spacer(); Text(\"\\(Int(notchWidth)) pt\").monospacedDigit() }; Slider(value: $notchWidth,\
+        \ in: 180...235, step: 1); Button(\"Restaurar padrão\") { notchWidth = 209 }; Text(\"Ajuste até o preto acompanhar\
+        \ a câmera do seu aparelho.\").font(.caption).foregroundStyle(.secondary) }.padding(16).background(.white.opacity(0.07),\
+        \ in: RoundedRectangle(cornerRadius: 20))\n                Text(\"Funções reais do app\").font(.title3.bold())\n \
+        \               VStack(alignment: .leading, spacing: 12) { Stepper(\"Timer: \\(m.timerMinutes) min\", value: $m.timerMinutes,\
+        \ in: 1...120); HStack { Button(\"Iniciar timer\") { m.startTimer() }; Spacer(); if m.timerEnd != nil || m.pausedTimer\
+        \ != nil { Button(\"Cancelar\") { m.stopTimer() } } }; Divider(); Button { picker = true } label: { Label(\"Importar\
+        \ músicas locais\", systemImage: \"music.note\") }; Button { m.toggleTorch() } label: { Label(m.torch ? \"Desligar\
+        \ lanterna\" : \"Ligar lanterna\", systemImage: \"flashlight.on.fill\") }; Button { m.authenticate() } label: { Label(\"\
+        Testar Face ID\", systemImage: \"faceid\") }; Button { m.toggleRecording() } label: { Label(m.recording ? \"Parar\
+        \ gravação\" : \"Gravar áudio\", systemImage: \"mic.fill\") }; Text(\"Bateria, chamadas ativas e mudanças de saída\
+        \ de áudio são observadas enquanto o app está ativo.\").font(.caption).foregroundStyle(.secondary) }.padding(16).background(.white.opacity(0.07),\
+        \ in: RoundedRectangle(cornerRadius: 20))\n                Text(\"Prévias de animação\").font(.title3.bold()); if\
+        \ m.current?.demo == true { Text(\"Prévia ativa: \\(m.current?.title ?? \"\")\").font(.caption.bold()).foregroundStyle(.orange)\
+        \ }; Text(\"Demonstrações visuais, não eventos reais de outros apps.\").font(.caption).foregroundStyle(.secondary)\n\
+        \                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) { ForEach(demos.indices,\
+        \ id: \\.self) { index in Button { m.preview(demos[index].1) } label: { Text(demos[index].0).font(.system(size: 14,\
+        \ weight: .medium)).frame(maxWidth: .infinity, minHeight: 46).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius:\
+        \ 13)) }.buttonStyle(.plain) } }; Button(\"Prévia: voltar ao toque\") { m.previewRing() }; Button(\"Fechar prévia\"\
+        ) { m.restore() }; Text(\"Sem jailbreak, sem MobileGestalt e sem alterações no iOS. O app não lê notificações de terceiros.\"\
+        ).font(.footnote).foregroundStyle(.secondary)\n            }.padding(20).padding(.top, 24).padding(.bottom, 30) }.safeAreaPadding(.top,\
+        \ 18)\n            VStack(spacing: 0) { NotchView(m: m, screenWidth: g.size.width, top: top, physicalWidth: CGFloat(notchWidth));\
+        \ Spacer(minLength: 0).allowsHitTesting(false) }.frame(maxWidth: .infinity).ignoresSafeArea(edges: .top)\n       \
+        \ }\n    }.statusBarHidden(m.current != nil).preferredColorScheme(.dark).sheet(isPresented: $m.showPlayer) { PlayerSheet(m:\
+        \ m) }.onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in if\
+        \ m.torch { m.toggleTorch() }; if m.recording { m.toggleRecording() } }.fileImporter(isPresented: $picker, allowedContentTypes:\
+        \ [.audio], allowsMultipleSelection: true) { result in switch result { case .success(let urls): m.loadMusic(urls);\
+        \ case .failure(let error): m.message = error.localizedDescription } }.alert(\"Dynamic Notch\", isPresented: Binding(get:\
+        \ { !m.message.isEmpty }, set: { if !$0 { m.message = \"\" } })) { Button(\"OK\") { m.message = \"\" } } message:\
+        \ { Text(m.message) } }\n}\n\n@main struct DynamicNotchV4App: App { var body: some Scene { WindowGroup { ContentView()\
+        \ } } }\nSWIFT_V3\nplutil -lint DynamicNotch.xcodeproj/project.pbxproj\nxcrun swiftc -frontend -parse DynamicNotchV3.swift\n"
+    - name: Compilar V4
+      script: |
+        set -eo pipefail
+        xcodebuild \
+          -project DynamicNotch.xcodeproj \
+          -target DynamicNotch \
+          -configuration Release \
+          -sdk iphoneos \
+          ARCHS=arm64 \
+          IPHONEOS_DEPLOYMENT_TARGET=17.0 \
+          CONFIGURATION_BUILD_DIR="$PWD/build-v4" \
+          CODE_SIGNING_ALLOWED=NO \
+          CODE_SIGNING_REQUIRED=NO \
+          MARKETING_VERSION=4.0 \
+          CURRENT_PROJECT_VERSION=4 \
+          INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V4" \
+          INFOPLIST_KEY_NSMicrophoneUsageDescription="Gravar audio somente quando solicitado no app." \
+          INFOPLIST_KEY_NSFaceIDUsageDescription="Testar autenticacao biometrica no app." \
+          INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone=UIInterfaceOrientationPortrait \
+          build 2>&1 | tee build-v4.log
+    - name: Gerar IPA
+      script: |
+        set -e
+        test -f build-v4/DynamicNotch.app/DynamicNotch
+        /usr/libexec/PlistBuddy -c 'Delete :UIBackgroundModes' build-v4/DynamicNotch.app/Info.plist 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' -c 'Add :UIBackgroundModes:0 string audio' build-v4/DynamicNotch.app/Info.plist
+        plutil -lint build-v4/DynamicNotch.app/Info.plist
+        rm -rf Payload
+        mkdir Payload
+        cp -R build-v4/DynamicNotch.app Payload/
+        zip -qr DynamicNotch-V4.ipa Payload
+        unzip -t DynamicNotch-V4.ipa
     artifacts:
-      - DynamicNotch-V3.ipa
-      - build-v3.log
+    - DynamicNotch-V4.ipa
+    - build-v4.log
