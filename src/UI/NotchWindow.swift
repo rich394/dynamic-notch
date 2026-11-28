@@ -3,58 +3,32 @@ import UIKit
 
 final class NotchWindow: UIWindow {
 
-    private let contentController: NotchViewController
-    private let logger = DynamicNotchLogger.shared
+    private let contentController = NotchViewController()
 
-    init(windowScene: UIWindowScene) {
-        self.contentController = NotchViewController()
+    override init(windowScene: UIWindowScene) {
         super.init(windowScene: windowScene)
-        setupWindow()
-        setupSceneObservers()
+
+        backgroundColor = .clear
+        windowLevel = .statusBar + 1
+        rootViewController = contentController
+
+        updateFrame()
+        isHidden = false
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    private func setupWindow() {
-        windowLevel = .statusBar + 1
-        backgroundColor = .clear
-        rootViewController = contentController
-        isHidden = false
-        updateFrame()
-        logger.info("NotchWindow created", category: .ui)
-    }
-
-    private func setupSceneObservers() {
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(sceneDidDisconnect),
-            name: UIScene.didDisconnectNotification,
-            object: windowScene
-        )
-    }
-
-    @objc private func sceneDidDisconnect() {
-        isHidden = true
-    }
-
     func updateFrame() {
-        let geo = NotchGeometry.shared.collapsedFrame()
-        frame = CGRect(
-            x: geo.x,
-            y: geo.y,
-            width: geo.width,
-            height: geo.height
-        )
+        if let scene = windowScene {
+            frame = scene.coordinateSpace.bounds
+        }
     }
 
-    func transitionToState(_ state: NotchStateMachine.NotchState) {
-        let frame = NotchGeometry.shared.frame(forState: state)
-        contentController.transitionTo(state: state, frame: frame)
-    }
-
-    deinit {
-        NotificationCenter.default.removeObserver(self)
+    func transitionToState(
+        _ state: NotchStateMachine.NotchState
+    ) {
+        contentController.transitionTo(state: state)
     }
 }
