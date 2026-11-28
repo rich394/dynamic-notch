@@ -1,14 +1,14 @@
 workflows:
   dynamic-notch:
-    name: Dynamic Notch V8 IPA
+    name: Dynamic Notch V10 IPA
     max_build_duration: 30
     environment:
       xcode: latest
     scripts:
-    - name: Preparar V8 independente
+    - name: Preparar V10 independente
       script: |
-        bash prepare-v8.sh
-    - name: Compilar V8
+        bash prepare-v10.sh
+    - name: Compilar V10
       script: |
         set -eo pipefail
         xcodebuild \
@@ -18,31 +18,31 @@ workflows:
           -sdk iphoneos \
           ARCHS=arm64 \
           IPHONEOS_DEPLOYMENT_TARGET=17.0 \
-          CONFIGURATION_BUILD_DIR="$PWD/build-v8" \
+          CONFIGURATION_BUILD_DIR="$PWD/build-v10" \
           CODE_SIGNING_ALLOWED=NO \
           CODE_SIGNING_REQUIRED=NO \
-          MARKETING_VERSION=8.0 \
-          CURRENT_PROJECT_VERSION=8 \
+          MARKETING_VERSION=10.0 \
+          CURRENT_PROJECT_VERSION=10 \
           INFOPLIST_KEY_UIViewControllerBasedStatusBarAppearance=YES \
-          INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V8" \
+          INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V10" \
           INFOPLIST_KEY_NSMicrophoneUsageDescription="Gravar audio somente quando solicitado no app." \
           INFOPLIST_KEY_NSFaceIDUsageDescription="Testar autenticacao biometrica no app." \
           INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone=UIInterfaceOrientationPortrait \
-          build 2>&1 | tee build-v8.log
+          build 2>&1 | tee build-v10.log
     - name: Gerar IPA
       script: |
         set -e
-        test -f build-v8/DynamicNotch.app/DynamicNotch
-        /usr/libexec/PlistBuddy -c 'Delete :UIBackgroundModes' build-v8/DynamicNotch.app/Info.plist 2>/dev/null || true
-        /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' -c 'Add :UIBackgroundModes:0 string audio' build-v8/DynamicNotch.app/Info.plist
-        /usr/libexec/PlistBuddy -c 'Delete :UIViewControllerBasedStatusBarAppearance' build-v8/DynamicNotch.app/Info.plist 2>/dev/null || true
-        /usr/libexec/PlistBuddy -c 'Add :UIViewControllerBasedStatusBarAppearance bool true' build-v8/DynamicNotch.app/Info.plist
-        plutil -lint build-v8/DynamicNotch.app/Info.plist
+        test -f build-v10/DynamicNotch.app/DynamicNotch
+        /usr/libexec/PlistBuddy -c 'Delete :UIBackgroundModes' build-v10/DynamicNotch.app/Info.plist 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' -c 'Add :UIBackgroundModes:0 string audio' build-v10/DynamicNotch.app/Info.plist
+        /usr/libexec/PlistBuddy -c 'Delete :UIViewControllerBasedStatusBarAppearance' build-v10/DynamicNotch.app/Info.plist 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c 'Add :UIViewControllerBasedStatusBarAppearance bool true' build-v10/DynamicNotch.app/Info.plist
+        plutil -lint build-v10/DynamicNotch.app/Info.plist
         rm -rf Payload
         mkdir Payload
-        cp -R build-v8/DynamicNotch.app Payload/
-        zip -qr DynamicNotch-V8.ipa Payload
-        unzip -t DynamicNotch-V8.ipa
+        cp -R build-v10/DynamicNotch.app Payload/
+        zip -qr DynamicNotch-V10.ipa Payload
+        unzip -t DynamicNotch-V10.ipa
     artifacts:
-    - DynamicNotch-V8.ipa
-    - build-v8.log
+    - DynamicNotch-V10.ipa
+    - build-v10.log
