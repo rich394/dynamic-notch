@@ -21,6 +21,40 @@ jobs:
           cp src/Geometry/NotchGeometry.swift src/
           cp src/EventRouter/EventRouter.swift src/
 
+      - name: Corrigir erros Swift
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def fix(path, old, new):
+              p = Path(path)
+              text = p.read_text()
+              if old not in text:
+                  raise RuntimeError(f"Trecho nao encontrado: {path}")
+              p.write_text(text.replace(old, new))
+              print(f"Corrigido: {path}")
+
+          fix("src/UI/NotchWindow.swift",
+              "    init(windowScene:",
+              "    override init(windowScene:")
+
+          fix("src/DynamicNotch.swift",
+              "UIScene.didConnectNotification",
+              "UIScene.didActivateNotification")
+
+          fix("src/Core/CoreServices.swift",
+              "Double(minor) / 10.0",
+              "(Double(minor) ?? 0.0) / 10.0")
+
+          fix("src/EventRouter.swift",
+              "import Foundation",
+              "import Foundation\nimport UIKit")
+
+          fix("src/EventRouter.swift",
+              ".MPNowPlayingInfoCenterDidBecomeActive",
+              "UIApplication.didBecomeActiveNotification")
+          PY
+
       - name: Compilar aplicativo
         run: |
           xcodebuild \
