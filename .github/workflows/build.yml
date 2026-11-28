@@ -1,4 +1,76 @@
 
+name: Build Dynamic Notch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Corrigir caminhos
+        run: |
+          cp src/StateMachine/NotchStateMachine.swift src/
+          cp src/Geometry/NotchGeometry.swift src/
+          cp src/EventRouter/EventRouter.swift src/
+
+      - name: Corrigir erros Swift e desativar funcoes experimentais
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def fix(path, old, new):
+              p = Path(path)
+              text = p.read_text()
+              if old not in text:
+                  raise RuntimeError(f"Trecho nao encontrado: {path}")
+              p.write_text(text.replace(old, new))
+
+          fix("src/UI/NotchWindow.swift",
+              "    init(windowScene:",
+              "    override init(windowScene:")
+
+          fix("src/DynamicNotch.swift",
+              "UIScene.didConnectNotification",
+              "UIScene.didActivateNotification")
+
+          fix("src/Core/CoreServices.swift",
+              "Double(minor) / 10.0",
+              "(Double(minor) ?? 0.0) / 10.0")
+
+          fix("src/EventRouter.swift",
+              "import Foundation",
+              "import Foundation\nimport UIKit")
+
+          fix("src/EventRouter.swift",
+              ".MPNowPlayingInfoCenterDidBecomeActive",
+              "UIApplication.didBecomeActiveNotification")
+
+          fix("src/EventRouter.swift",
+              "        startBluetoothMonitoring()",
+              "        // Bluetooth desativado para teste")
+
+          fix("src/DynamicNotch.swift",
+              "        CoreServices.shared.startKeepAlive()",
+              "        // Keep-alive desativado para teste")
+
+          fix("src/DynamicNotch.swift",
+              "        CoreServices.shared.stopKeepAlive()",
+              "        // Sessao de audio preservada")
+
+          p = Path("src/Core/CoreServices.swift")
+          text = p.read_text()
+          start = text.index("    func respring() {")
+          end = text.index("    // MARK: - Device Info", start)
+          p.write_text(text[:start] + "    func respring() {}\n\n" + text[end:])
+          PY
+
       - name: Adicionar controle liga e desliga
         run: |
           cat > src/App/AppDelegate.swift <<'SWIFT'
@@ -58,9 +130,11 @@
                   let title = UILabel()
                   title.text = "NotchLab"
                   title.font = .systemFont(ofSize: 32, weight: .bold)
+
                   let label = UILabel()
                   label.text = "Ativar Dynamic Notch"
                   label.font = .systemFont(ofSize: 17, weight: .medium)
+
                   toggle.isOn = false
                   toggle.addTarget(self, action: #selector(changeNotch), for: .valueChanged)
 
@@ -68,6 +142,7 @@
                   row.axis = .horizontal
                   row.alignment = .center
                   row.spacing = 16
+
                   status.numberOfLines = 0
                   status.textColor = .secondaryLabel
                   status.text = "Desativado. Teste apenas dentro do app."
@@ -76,7 +151,9 @@
                   stack.axis = .vertical
                   stack.spacing = 24
                   stack.translatesAutoresizingMaskIntoConstraints = false
+
                   view.addSubview(stack)
+
                   NSLayoutConstraint.activate([
                       stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 170),
                       stack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
