@@ -3,10 +3,45 @@ workflows:
   dynamic-notch:
     name: Dynamic Notch IPA
     max_build_duration: 30
+
     environment:
       xcode: latest
 
     scripts:
+      - name: Restaurar projeto original
+        script: |
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --unshallow origin
+          fi
+
+          git show a44ce25:DynamicNotch.xcodeproj/project.pbxproj > DynamicNotch.xcodeproj/project.pbxproj
+
+      - name: Corrigir caminhos
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("DynamicNotch.xcodeproj/project.pbxproj")
+          s = p.read_text()
+
+          corrections = {
+              "NotchStateMachine.swift": "StateMachine/NotchStateMachine.swift",
+              "NotchGeometry.swift": "Geometry/NotchGeometry.swift",
+              "EventRouter.swift": "EventRouter/EventRouter.swift"
+          }
+
+          for old, new in corrections.items():
+              assert Path("src", new).is_file(), new
+              s = s.replace(
+                  f'path = {old};',
+                  f'path = "{new}";'
+              )
+
+          p.write_text(s)
+          PY
+
+          plutil -lint DynamicNotch.xcodeproj/project.pbxproj
+
       - name: Compilar Dynamic Notch
         script: |
           xcodebuild \
@@ -16,6 +51,7 @@ workflows:
             -sdk iphoneos \
             CONFIGURATION_BUILD_DIR="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
             build
 
       - name: Gerar IPA
