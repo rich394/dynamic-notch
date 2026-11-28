@@ -15,6 +15,12 @@ jobs:
       - name: Baixar codigo
         uses: actions/checkout@v4
 
+      - name: Corrigir caminhos
+        run: |
+          cp src/StateMachine/NotchStateMachine.swift src/
+          cp src/Geometry/NotchGeometry.swift src/
+          cp src/EventRouter/EventRouter.swift src/
+
       - name: Compilar aplicativo
         run: |
           xcodebuild \
