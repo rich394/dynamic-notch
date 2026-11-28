@@ -10,6 +10,8 @@ workflows:
     scripts:
       - name: Restaurar projeto original
         script: |
+          set -e
+
           if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
             git fetch --unshallow origin
           fi
@@ -50,8 +52,8 @@ workflows:
           )
 
           s = s.replace(
-              "UIScene.didDisconnectNotification",
-              "UIScene.willDisconnectNotification"
+              "UIScene.willDisconnectNotification",
+              "UIScene.didDisconnectNotification"
           )
 
           if "private let notchViewController" in s:
@@ -82,13 +84,54 @@ workflows:
 
           p.write_text(s)
 
-          print("Correcoes aplicadas!")
+          p = Path("src/EventRouter/EventRouter.swift")
+          s = p.read_text()
+
+          if "import UIKit" not in s:
+              s = "import UIKit\n" + s
+
+          s = s.replace(
+              "private var musicObserver: NSObjectProtocol?",
+              "private var musicTimer: Timer?"
+          )
+
+          s = re.sub(
+              r'if let observer = musicObserver \{.*?\}',
+              "musicTimer?.invalidate()\n        musicTimer = nil",
+              s,
+              flags=re.S
+          )
+
+          start = s.index("    private func startMusicMonitoring()")
+          end = s.index("    private func updateMusicState()", start)
+
+          s = s[:start] + """
+              private func startMusicMonitoring() {
+                  musicTimer?.invalidate()
+
+                  musicTimer = Timer.scheduledTimer(
+                      withTimeInterval: 1.0,
+                      repeats: true
+                  ) { [weak self] _ in
+                      self?.updateMusicState()
+                  }
+
+                  updateMusicState()
+              }
+
+          """ + s[end:]
+
+          p.write_text(s)
+
+          print("Todas as correcoes aplicadas!")
           PY
 
           plutil -lint DynamicNotch.xcodeproj/project.pbxproj
 
       - name: Compilar Dynamic Notch
         script: |
+          set -o pipefail
+
           xcodebuild \
             -project DynamicNotch.xcodeproj \
             -target DynamicNotch \
@@ -97,13 +140,16 @@ workflows:
             CONFIGURATION_BUILD_DIR="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            build
+            INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription="Dynamic Notch Bluetooth monitoring" \
+            build 2>&1 | tee build.log
 
       - name: Gerar IPA
         script: |
+          set -e
           mkdir -p Payload
           cp -R build/DynamicNotch.app Payload/
           zip -qr DynamicNotch.ipa Payload
 
     artifacts:
       - DynamicNotch.ipa
+      - build.log
