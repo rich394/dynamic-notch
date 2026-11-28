@@ -16,10 +16,11 @@ workflows:
 
           git show a44ce25:DynamicNotch.xcodeproj/project.pbxproj > DynamicNotch.xcodeproj/project.pbxproj
 
-      - name: Corrigir caminhos
+      - name: Corrigir caminhos e codigo Swift
         script: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
           p = Path("DynamicNotch.xcodeproj/project.pbxproj")
           s = p.read_text()
@@ -38,6 +39,50 @@ workflows:
               )
 
           p.write_text(s)
+
+          p = Path("src/UI/NotchWindow.swift")
+          s = p.read_text()
+
+          s = re.sub(
+              r'(?m)^(\s*)init\(windowScene:',
+              r'\1override init(windowScene:',
+              s
+          )
+
+          s = s.replace(
+              "UIScene.didDisconnectNotification",
+              "UIScene.willDisconnectNotification"
+          )
+
+          if "private let notchViewController" in s:
+              s = s.replace(
+                  "notchViewController",
+                  "contentController"
+              )
+
+          p.write_text(s)
+
+          p = Path("src/DynamicNotch.swift")
+          s = p.read_text()
+
+          s = s.replace(
+              "UIScene.didConnectNotification",
+              "UIScene.didActivateNotification"
+          )
+
+          p.write_text(s)
+
+          p = Path("src/Core/CoreServices.swift")
+          s = p.read_text()
+
+          s = s.replace(
+              "Double(majorInt) + Double(minor) / 10.0",
+              "Double(majorInt) + (Double(minor) ?? 0.0) / 10.0"
+          )
+
+          p.write_text(s)
+
+          print("Correcoes aplicadas!")
           PY
 
           plutil -lint DynamicNotch.xcodeproj/project.pbxproj
