@@ -1,14 +1,14 @@
 workflows:
   dynamic-notch:
-    name: Dynamic Notch V5 IPA
+    name: Dynamic Notch V6 IPA
     max_build_duration: 30
     environment:
       xcode: latest
     scripts:
-    - name: Preparar V5 independente
+    - name: Preparar V6 independente
       script: |
-        bash prepare-v5.sh
-    - name: Compilar V5
+        bash prepare-v6.sh
+    - name: Compilar V6
       script: |
         set -eo pipefail
         xcodebuild \
@@ -18,28 +18,28 @@ workflows:
           -sdk iphoneos \
           ARCHS=arm64 \
           IPHONEOS_DEPLOYMENT_TARGET=17.0 \
-          CONFIGURATION_BUILD_DIR="$PWD/build-v5" \
+          CONFIGURATION_BUILD_DIR="$PWD/build-v6" \
           CODE_SIGNING_ALLOWED=NO \
           CODE_SIGNING_REQUIRED=NO \
-          MARKETING_VERSION=5.0 \
-          CURRENT_PROJECT_VERSION=5 \
-          INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V5" \
+          MARKETING_VERSION=6.0 \
+          CURRENT_PROJECT_VERSION=6 \
+          INFOPLIST_KEY_CFBundleDisplayName="Dynamic Notch V6" \
           INFOPLIST_KEY_NSMicrophoneUsageDescription="Gravar audio somente quando solicitado no app." \
           INFOPLIST_KEY_NSFaceIDUsageDescription="Testar autenticacao biometrica no app." \
           INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone=UIInterfaceOrientationPortrait \
-          build 2>&1 | tee build-v5.log
+          build 2>&1 | tee build-v6.log
     - name: Gerar IPA
       script: |
         set -e
-        test -f build-v5/DynamicNotch.app/DynamicNotch
-        /usr/libexec/PlistBuddy -c 'Delete :UIBackgroundModes' build-v5/DynamicNotch.app/Info.plist 2>/dev/null || true
-        /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' -c 'Add :UIBackgroundModes:0 string audio' build-v5/DynamicNotch.app/Info.plist
-        plutil -lint build-v5/DynamicNotch.app/Info.plist
+        test -f build-v6/DynamicNotch.app/DynamicNotch
+        /usr/libexec/PlistBuddy -c 'Delete :UIBackgroundModes' build-v6/DynamicNotch.app/Info.plist 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' -c 'Add :UIBackgroundModes:0 string audio' build-v6/DynamicNotch.app/Info.plist
+        plutil -lint build-v6/DynamicNotch.app/Info.plist
         rm -rf Payload
         mkdir Payload
-        cp -R build-v5/DynamicNotch.app Payload/
-        zip -qr DynamicNotch-V5.ipa Payload
-        unzip -t DynamicNotch-V5.ipa
+        cp -R build-v6/DynamicNotch.app Payload/
+        zip -qr DynamicNotch-V6.ipa Payload
+        unzip -t DynamicNotch-V6.ipa
     artifacts:
-    - DynamicNotch-V5.ipa
-    - build-v5.log
+    - DynamicNotch-V6.ipa
+    - build-v6.log
