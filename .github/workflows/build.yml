@@ -1,71 +1,107 @@
 
-name: Build Dynamic Notch
-
-on:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: macos-latest
-
-    steps:
-      - name: Baixar codigo
-        uses: actions/checkout@v4
-
-      - name: Corrigir caminhos
+      - name: Adicionar controle liga e desliga
         run: |
-          cp src/StateMachine/NotchStateMachine.swift src/
-          cp src/Geometry/NotchGeometry.swift src/
-          cp src/EventRouter/EventRouter.swift src/
+          cat > src/App/AppDelegate.swift <<'SWIFT'
+          import UIKit
 
-      - name: Corrigir erros Swift
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
+          class AppDelegate: UIResponder, UIApplicationDelegate {
+              func application(
+                  _ application: UIApplication,
+                  didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+              ) -> Bool {
+                  return true
+              }
 
-          def fix(path, old, new):
-              p = Path(path)
-              text = p.read_text()
-              if old not in text:
-                  raise RuntimeError(f"Trecho nao encontrado: {path}")
-              p.write_text(text.replace(old, new))
-              print(f"Corrigido: {path}")
+              func application(
+                  _ application: UIApplication,
+                  configurationForConnecting session: UISceneSession,
+                  options: UIScene.ConnectionOptions
+              ) -> UISceneConfiguration {
+                  let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+                  configuration.delegateClass = NotchLabSceneDelegate.self
+                  return configuration
+              }
+          }
 
-          fix("src/UI/NotchWindow.swift",
-              "    init(windowScene:",
-              "    override init(windowScene:")
+          class NotchLabSceneDelegate: UIResponder, UIWindowSceneDelegate {
+              var window: UIWindow?
+              private var settings: NotchSettingsController?
 
-          fix("src/DynamicNotch.swift",
-              "UIScene.didConnectNotification",
-              "UIScene.didActivateNotification")
+              func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+                         options: UIScene.ConnectionOptions) {
+                  guard let windowScene = scene as? UIWindowScene else { return }
+                  let controller = NotchSettingsController()
+                  let window = UIWindow(windowScene: windowScene)
+                  window.rootViewController = controller
+                  self.settings = controller
+                  self.window = window
+                  window.makeKeyAndVisible()
+              }
 
-          fix("src/Core/CoreServices.swift",
-              "Double(minor) / 10.0",
-              "(Double(minor) ?? 0.0) / 10.0")
+              func sceneDidEnterBackground(_ scene: UIScene) {
+                  settings?.disableNotch()
+              }
 
-          fix("src/EventRouter.swift",
-              "import Foundation",
-              "import Foundation\nimport UIKit")
+              func sceneDidDisconnect(_ scene: UIScene) {
+                  settings?.disableNotch()
+              }
+          }
 
-          fix("src/EventRouter.swift",
-              ".MPNowPlayingInfoCenterDidBecomeActive",
-              "UIApplication.didBecomeActiveNotification")
+          final class NotchSettingsController: UIViewController {
+              private let toggle = UISwitch()
+              private let status = UILabel()
 
-          fix("src/EventRouter.swift",
-              "        startBluetoothMonitoring()",
-              "        // Bluetooth desativado para teste")
+              override func viewDidLoad() {
+                  super.viewDidLoad()
+                  view.backgroundColor = .systemBackground
 
-          fix("src/DynamicNotch.swift",
-              "        CoreServices.shared.startKeepAlive()",
-              "        // Keep-alive desativado para teste")
+                  let title = UILabel()
+                  title.text = "NotchLab"
+                  title.font = .systemFont(ofSize: 32, weight: .bold)
+                  let label = UILabel()
+                  label.text = "Ativar Dynamic Notch"
+                  label.font = .systemFont(ofSize: 17, weight: .medium)
+                  toggle.isOn = false
+                  toggle.addTarget(self, action: #selector(changeNotch), for: .valueChanged)
 
-          fix("src/DynamicNotch.swift",
-              "        CoreServices.shared.stopKeepAlive()",
-              "        // Sessao de audio preservada")
-          PY
+                  let row = UIStackView(arrangedSubviews: [label, toggle])
+                  row.axis = .horizontal
+                  row.alignment = .center
+                  row.spacing = 16
+                  status.numberOfLines = 0
+                  status.textColor = .secondaryLabel
+                  status.text = "Desativado. Teste apenas dentro do app."
+
+                  let stack = UIStackView(arrangedSubviews: [title, row, status])
+                  stack.axis = .vertical
+                  stack.spacing = 24
+                  stack.translatesAutoresizingMaskIntoConstraints = false
+                  view.addSubview(stack)
+                  NSLayoutConstraint.activate([
+                      stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 170),
+                      stack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
+                      stack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24)
+                  ])
+              }
+
+              @objc private func changeNotch() {
+                  if toggle.isOn {
+                      DynamicNotch.shared.start()
+                      let active = DynamicNotch.shared.getStatus()["isRunning"] as? Bool ?? false
+                      toggle.isOn = active
+                      status.text = active ? "Ativado neste app." : "Nao foi possivel ativar."
+                  } else {
+                      disableNotch()
+                  }
+              }
+
+              func disableNotch() {
+                  DynamicNotch.shared.stop()
+                  toggle.isOn = false
+                  status.text = "Desativado. Teste apenas dentro do app."
+              }
+          }
+          SWIFT
 
       - name: Compilar aplicativo
         run: |
